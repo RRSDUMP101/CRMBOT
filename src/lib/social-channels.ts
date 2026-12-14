@@ -1,3 +1,5 @@
+import {createWhatsAppService} from './whatsapp-service';
+import {selectKnowledge,generateReply} from './bot';
 import { createHash, createHmac, randomUUID, timingSafeEqual } from 'node:crypto';
 import { database, transaction, type Executor, type Row } from './db';
 import { ApiError } from './errors';
@@ -353,14 +355,22 @@ export async function commitSocialWebhook(prepared:ReturnType<typeof prepareSoci
     const task=(async()=>{const flows=await import('./flows');for(const signal of signals) await flows.drainFlowIngress(config.orgId,{},signal.eventId).catch(()=>{console.error('[rrs] flow_inbound_deferred');});})();
     if(options.defer) options.defer(task);else await task;
   }
+  if(config.provider==='whatsapp' && process.env.RRS_WA_SERVICE_POLICY && signals.length){
+    const run=async()=>{
+      const service=waService();
+      for(const signal of signals)try{await service.run(config,signal);}
+      catch {console.error('[rrs] whatsapp_service_deferred_to_staff');}
+    };
+    if(options.defer)options.defer(run());else await run();
+  }
   return {accepted,duplicates};
 }
 
 /**
  * Called inside the human reply transaction, immediately after staging the native message INSERT.
- * `automation` is only for a published Flow version: its Admin publisher approved the exact text, and a human takeover blocks it.
+ * Automation uses a published Flow or an explicitly enabled, message-bound service policy.
  */
-export async function enqueueSocialReply(c: Executor,orgId: string,conversationId: string,messageId: string,text: string,automation?: {approvedBy:string;metadata:Record<string,unknown>}): Promise<{commandId:string|null;status:string}> {
+export async function enqueueSocialReply(c: Executor,orgId: string,conversationId: string,messageId: string,text: string,automation?: {service?:boolean;approvedBy:string;metadata:Record<string,unknown>}): Promise<{commandId:string|null;status:string}> {
   const identity=(await c.query('SELECT * FROM social_identities WHERE org_id=$1 AND conversation_id=$2',[orgId,conversationId])).rows[0];
   if(!identity) return {commandId:null,status:'non_social'};
   const existing=(await c.query('SELECT id,status,body FROM social_outbound_commands WHERE org_id=$1 AND message_id=$2',[orgId,messageId])).rows[0];
@@ -375,7 +385,7 @@ export async function enqueueSocialReply(c: Executor,orgId: string,conversationI
   if(identity.provider==='instagram'&&Buffer.byteLength(text,'utf8')>1000)throw new ApiError(400,'Instagram replies are limited to 1000 UTF-8 bytes');
   const id=randomUUID(),time=now(),approvedBy=automation ? automation.approvedBy : conversation.assignee_id;
   await c.query('INSERT INTO social_outbound_commands(id,org_id,identity_id,conversation_id,message_id,provider,account_id,remote_id,body,conversation_version,approved_by,created_at,updated_at) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$12)',[id,orgId,identity.id,conversationId,messageId,identity.provider,identity.account_id,identity.remote_id,text,conversation.version,approvedBy,time]);
-  await c.query("INSERT INTO social_message_provenance(org_id,message_id,provider,account_id,remote_id,provider_type,direction,delivery_status,provider_timestamp,metadata) VALUES($1,$2,$3,$4,$5,'text','out','queued',$6,$7)",[orgId,messageId,identity.provider,identity.account_id,identity.remote_id,time,JSON.stringify(automation ? {...automation.metadata,approval:'flow',approvedBy,commandId:id} : {approval:'human_reply',approvedBy,commandId:id})]);
+  await c.query("INSERT INTO social_message_provenance(org_id,message_id,provider,account_id,remote_id,provider_type,direction,delivery_status,provider_timestamp,metadata) VALUES($1,$2,$3,$4,$5,'text','out','queued',$6,$7)",[orgId,messageId,identity.provider,identity.account_id,identity.remote_id,time,JSON.stringify(automation ? {...automation.metadata,approval:automation.service?'wa_inbound_v1':'flow',approvedBy,commandId:id} : {approval:'human_reply',approvedBy,commandId:id})]);
   return {commandId:id,status:'queued'};
 }
 
@@ -413,13 +423,14 @@ export async function outboundGuard(c: Executor,command: Row,config:SocialChanne
     const friendship=(await c.query("SELECT event_kind FROM social_events WHERE org_id=$1 AND provider='line' AND account_id=$2 AND remote_id=$3 AND event_kind IN ('follow','unfollow') ORDER BY received_at DESC,event_id DESC LIMIT 1",[command.org_id,command.account_id,command.remote_id])).rows[0];
     if(friendship?.event_kind !== 'follow' && (!Number.isFinite(elapsed) || elapsed < -300_000 || elapsed >= 7*86_400_000)) throw new ApiError(409,'Verified LINE follow or inbound within seven days required');
   }
-  if(command.provider === 'whatsapp') {
+  const requestedService=command.provider==='whatsapp'&&!broadcast&&!reviewed&&!domestic&&await waService().guard(c,config,command);
+  if(command.provider === 'whatsapp'&&!requestedService) {
     const lead=(await c.query('SELECT contact_consent_at,contact_consent_version FROM leads WHERE org_id=$1 AND id=$2',[command.org_id,identity.lead_id])).rows[0];
     if(!lead?.contact_consent_at || !lead.contact_consent_version) throw new ApiError(409,'Recorded WhatsApp contact consent evidence required');
   }
   const conversation=(await c.query('SELECT * FROM conversations WHERE org_id=$1 AND id=$2',[command.org_id,command.conversation_id])).rows[0];
   // Broadcast intents carry their own Admin approval. A Flow intent is never sendable once a human has taken over, the conversation closed, or new input arrived.
-  if(!broadcast && await (await import('./flows')).flowOutboundGuard(c,command)) {
+  if(requestedService || !broadcast && await (await import('./flows')).flowOutboundGuard(c,command)) {
     if(command.provider==='whatsapp')await assertTriageEligible(c,command.org_id,command.conversation_id);
     if(!conversation || conversation.version !== command.conversation_version || !['bot_active','waiting_human'].includes(conversation.status)) throw new ApiError(409,'Automation stopped after human takeover, closure or new input');
   } else if(!conversation || conversation.version !== command.conversation_version || !broadcast && (conversation.status !== 'human_active' || conversation.assignee_id !== command.approved_by)) throw new ApiError(409,'Human approval is stale after takeover or new input');
@@ -573,4 +584,14 @@ export async function dispatchPendingSocialReplies(orgId: string,limit=10): Prom
     catch(error) {if(error instanceof ApiError) results.push({commandId:command.id,status:error.status === 503 ? 'blocked' : 'guard_rejected'});else throw error;}
   }
   return {results};
+}
+
+function waService(){
+  return createWhatsAppService({
+    db:database,tx:transaction,uuid:randomUUID,hash:digest,timestamp:utc,
+    fingerprint:socialConfigFingerprint,ready:socialVerificationReady,
+    verify:async cfg=>(await import('./social-channel-admin')).verifyServiceSender(cfg),
+    runtime:async (...args)=>(await import('./ai-lifecycle')).aiRuntimeContext(...args),
+    select:selectKnowledge,respond:generateReply,enqueue:enqueueSocialReply,dispatch:dispatchSocialReply
+  });
 }

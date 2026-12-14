@@ -171,3 +171,9 @@ export async function socialChannelAction(staff:Staff,provider:SocialProvider,in
   }
   return socialChannelStatus(staff,provider,options);
 }
+
+/** Re-check an existing live sender with Meta without changing the admin’s send mode. */
+export async function verifyServiceSender(config:SocialChannelConfig){
+  if(config.provider!=='whatsapp'||config.registryAccountId)throw code('provider_account_mismatch');
+  return verifyProvider(config,fetch);
+}

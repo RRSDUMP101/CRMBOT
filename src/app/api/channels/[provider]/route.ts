@@ -18,7 +18,7 @@ export async function POST(request: Request,context: Context) {
     if(new URL(request.url).protocol !== 'https:') throw new ApiError(400,'HTTPS required');
     const provider=socialProvider((await context.params).provider);
     await rateLimit('social-webhook:'+provider,provider === 'whatsapp' ? 600 : 300,60);
-    const worker=process.env.RRS_WORKERS==='true'&&process.env.FLOWS_ENABLED==='true'?(await import('@opennextjs/cloudflare')).getCloudflareContext().ctx:undefined;
+    const worker=process.env.RRS_WORKERS==='true'&&(process.env.FLOWS_ENABLED==='true'||provider==='whatsapp'&&!!process.env.RRS_WA_SERVICE_POLICY)?(await import('@opennextjs/cloudflare')).getCloudflareContext().ctx:undefined;
     const raw=await readSocialBody(request),options={defer:worker?(task:Promise<unknown>)=>worker.waitUntil(task):undefined};
     const result=socialAccountRuntimeEnabled()?await ingestRegisteredWebhook(provider,raw,request.headers,options):await ingestSocialWebhook(provider,raw,request.headers,readSocialConfig(provider),options);
     if(provider==='whatsapp'&&process.env.SOCIAL_MEDIA_ARCHIVE_ENABLED==='true'&&process.env.RRS_WORKERS==='true'){
