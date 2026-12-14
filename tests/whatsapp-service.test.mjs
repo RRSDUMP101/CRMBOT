@@ -6,7 +6,7 @@ import * as crypto from 'node:crypto';
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {database,withDatabase} from '../src/lib/db.ts';
-import {ingestSocialWebhook,readSocialConfig,socialConfigFingerprint,outboundGuard} from '../src/lib/social-channels.ts';
+import {ingestSocialWebhook,readSocialConfig,socialConfigFingerprint,outboundGuard,pollCustomerUpdates} from '../src/lib/social-channels.ts';
 
 const folder=new URL('../migrations/d1/',import.meta.url);
 const schema=readdirSync(folder).filter(f=>f.endsWith('.sql')).sort().map(f=>readFileSync(new URL(f,folder),'utf8'));
@@ -46,6 +46,7 @@ async batch(items){db.exec('BEGIN');try{let out=[];for(const item of items)out.p
  }
  return out}catch(e){db.exec('ROLLBACK');throw e}}};
 function setup(){
+ delete process.env.RRS_WA_CASE_MODE;
  Object.assign(process.env,env);calls=[];hits=[];intercept=undefined;fetchMode='normal';
  cfg=readSocialConfig('whatsapp'); const fp=socialConfigFingerprint(cfg);
  db=new DatabaseSync(':memory:'); db.exec("PRAGMA foreign_keys=ON; CREATE TABLE schema_migrations(version INTEGER PRIMARY KEY, applied_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP)");
@@ -116,3 +117,92 @@ scenario('an unknown response is never resent',async()=>{fetchMode='unknown';awa
 scenario('daily ceiling leaves pricing and review with staff',async()=>{process.env.AI_DAILY_CALL_LIMIT='1';await send('D6H');await send('D3H');assert.equal(get('select calls from ai_daily_usage').calls,1);assert.equal(calls.length,2);assert.match(calls[1].text.body,/sales team/)});
 scenario('ordinary non-service outbound still requires independent consent',async()=>{await send('D6H');const command=get("select * from social_outbound_commands");exec("update messages set client_id=null where role='agent'");exec("update social_message_provenance set metadata='{}' where direction='out'");await assert.rejects(()=>outboundGuard(database,command,cfg),/consent evidence required/);assert.equal(calls.length,1)});
 scenario('same conversation, legitimate new enquiries after a direct response',async()=>{await send('What products does RRS offer?');await send('Can you compare D2H and D3H?');assert.equal(calls.length,2);assert.match(calls[1].text.body,/60 cm.*80 cm/);assert.equal(get("select count(*) n from audit_events where action='wa_service.result'").n,2)});
+
+const spec={"name":"rrs_enquiry_status_v1","language":"en_US","category":"UTILITY","body":"RRS enquiry {{1}} is still open. This is the WhatsApp update you requested. Reply CONTINUE for help with your enquiry, HUMAN to speak with our team, or STOP to opt out.","example":"RRS-47A9BD"};
+let provided,posts=0,checks=0,simulate='ok';
+const meta=globalThis.fetch;
+globalThis.fetch=async(url,init)=>{
+ if(!String(url).includes('/message_templates'))return meta(url,init);
+ const endpoint=new URL(url);assert.equal(endpoint.hostname,'graph.facebook.com');
+ assert.equal(endpoint.pathname,'/v23.0/222220000/message_templates');
+ if(init.method==='GET'){
+   assert.equal(endpoint.searchParams.get('name'),spec.name); checks++;
+   if(simulate==='denied')return Response.json({error:{code:10}},{status:403});
+   return Response.json({data:provided?[provided]:[]});
+ }
+ const data=JSON.parse(init.body);posts++;
+ assert.equal(data.name,spec.name);assert.equal(data.category,'UTILITY');assert.equal(data.components[0].text,spec.body);
+ if(simulate==='unknown')throw Error('indeterminate network result');
+ provided=approved('PENDING');
+ return Response.json({id:provided.id,status:'PENDING'});
+};
+function approved(status='APPROVED'){
+ return {id:'12340001',name:spec.name,language:spec.language,category:spec.category,status,components:[{type:'BODY',text:spec.body}]};
+}
+function resetCase(mode='provision_v1'){
+ process.env.RRS_WA_CASE_MODE=mode;provided=undefined;posts=0;checks=0;simulate='ok';
+}
+const poll=()=>pollCustomerUpdates(cfg);
+scenario('provider receives a single utility request, pending status cannot message users',async()=>{
+ resetCase();await poll();await poll();assert.equal(posts,1);assert.equal(get('select status from wa_template_drafts').status,'submitted');noSend();
+ provided=approved();exec("update wa_template_drafts set updated_at='2000-01-01T00:00:00Z'");await poll();assert.equal(get('select status from wa_template_drafts').status,'approved');noSend();
+});
+scenario('reuse an already approved exact utility with no duplicate request',async()=>{resetCase();provided=approved();await poll();assert.equal(posts,0);assert.equal(get('select status from wa_template_drafts').status,'approved');noSend()});
+scenario('refuse a reclassified marketing or edited template',async()=>{resetCase();provided={...approved(),category:'MARKETING'};await poll();assert.equal(get('select status from wa_template_drafts').status,'disabled');assert.equal(posts,0);noSend()});
+scenario('no automatic resubmission after a provider timeout',async()=>{resetCase();simulate='unknown';await poll();assert.equal(get('select status from wa_template_drafts').status,'unknown');exec("update wa_template_drafts set updated_at='2000-01-01T00:00:00Z'");await poll();assert.equal(posts,1);noSend()});
+scenario('a missing permission cannot create a template',async()=>{resetCase();simulate='denied';await poll();assert.equal(posts,0);assert.equal(get('select count(*) n from wa_template_drafts').n,0);noSend()});
+scenario('active and paused modes never submit new templates',async()=>{resetCase('live_v1');await poll();resetCase();exec("update social_channel_controls set emergency_stop=1");await poll();assert.equal(posts,0);noSend()});
+
+// Case consent comes from a signed user action in a real thread, never a lead flag alone.
+const clock=Date.now;
+const advance=(m)=>{const target=Date.now()+m;Date.now=()=>target};
+const day=86400000;
+function example(label,fn){scenario(label,async()=>{try{resetCase();provided=approved();await poll();process.env.RRS_WA_CASE_MODE='live_v1';await fn()}finally{Date.now=clock;delete process.env.RRS_WA_CASE_MODE}})}
+function delivered(){
+ exec("update social_outbound_commands set status='delivered' where status='submitted'");
+ exec("update social_message_provenance set delivery_status='delivered' where direction='out' and delivery_status='submitted'");
+}
+async function askCase(response='exact'){
+ await send('Could you quote for a D3H dump body?');
+ assert.equal(calls.length,1);assert.equal(calls[0].type,'text');
+ const ref=calls[0].text.body.match(/UPDATE (RRS-[A-F0-9]{8})/i)?.[1];assert.ok(ref,calls[0].text.body);
+ delivered();advance(4200);
+ if(response)await send(response==='exact'?'UPDATE '+ref:response);
+ assert.equal(calls.length,1);
+ return ref;
+}
+const caseRequests=()=>calls.filter(x=>x.type==='template');
+example('a signed, scoped request allows a single exact template after 24h, followed by a normal reply',async()=>{
+ const ref=await askCase();
+ advance(day-5000);await poll();assert.equal(calls.length,1);
+ advance(120000);await poll();await poll();
+ assert.equal(calls.length,2);const req=calls[1];assert.equal(req.type,'template');assert.equal(req.text,undefined);
+ assert.equal(req.to,sender);assert.equal(req.template.name,spec.name);assert.equal(req.template.language.code,spec.language);
+ assert.deepEqual(req.template.components,[{type:'body',parameters:[{type:'text',text:ref}]}]);
+ assert.equal(get('select count(*) n from leads where contact_consent_at is not null').n,0);
+ assert.equal(get("select count(*) n from audit_events where action='wa_case.result'").n,1);
+ delivered();advance(5000);await send('CONTINUE');assert.equal(calls.length,3);assert.equal(calls[2].type,'text');assert.ok(calls[2].text.body.includes(ref));
+});
+example('a request with no opt-in gets no late reminder',async()=>{await askCase('');advance(day+126000);await poll();assert.equal(calls.length,1)});
+example('ordinary yes does not opt in',async()=>{await askCase('yes');advance(day+62000);await poll();assert.equal(caseRequests().length,0)});
+example('unrelated reference does not opt in',async()=>{await askCase('UPDATE RRS-1234ABCD');advance(day+62000);await poll();assert.equal(caseRequests().length,0)});
+example('a STOP message after a request cancels eligibility',async()=>{await askCase();advance(2000);await send('STOP');advance(day+90000);await poll();assert.equal(caseRequests().length,0)});
+example('a conversation claimed by an employee is never reopened',async()=>{await askCase();exec("UPDATE conversations SET status='human_active',assignee_id='owner'");advance(day+65000);await poll();assert.equal(caseRequests().length,0)});
+example('a later employee reply ends the case',async()=>{await askCase();exec("insert into messages(id,org_id,conversation_id,role,author_type,content,status,created_at) select 'answer',org_id,id,'agent','human','Thanks','complete',? from conversations",iso(Date.now()+1000));advance(day+125000);await poll();assert.equal(caseRequests().length,0)});
+example('template paused or marketing reclassification stops delivery',async()=>{await askCase();provided.category='MARKETING';advance(day+120000);await poll();assert.equal(caseRequests().length,0);assert.equal(get("select status from wa_template_drafts").status,'disabled')});
+example('revoked or altered offer cannot trigger a send',async()=>{await askCase();exec("update social_message_provenance set removed_at=? where direction='out'",iso(Date.now()));advance(day+90000);await poll();assert.equal(caseRequests().length,0)});
+example('new messages supersede an old consent',async()=>{await askCase();advance(2000);await send('Toyota');advance(day+120000);await poll();assert.equal(caseRequests().length,0)});
+example('emergency stop during claim prevents a delayed send',async()=>{await askCase();advance(day+120000);intercept=()=>exec("UPDATE social_channel_controls SET emergency_stop=1");await poll();assert.equal(caseRequests().length,0);assert.equal(get("select count(*) n from social_outbound_commands where status='cancelled'").n,1)});
+example('uncertain response never causes an automatic retry',async()=>{await askCase();advance(day+120000);fetchMode='unknown';await poll();await poll();assert.equal(caseRequests().length,1);assert.equal(get("select count(*) n from social_outbound_commands where status='unknown'").n,1)});
+example('explicit case-specific evidence entered in CRM enables only the old enquiry',async()=>{
+ delete process.env.RRS_WA_SERVICE_POLICY;await send('Please quote my Hilux D2H body');process.env.RRS_WA_SERVICE_POLICY=JSON.stringify(policy);advance(day+60000);
+ exec("update leads set contact_consent_at=?,contact_consent_version='whatsapp-admin-v1:proof'",iso(Date.now()));
+ exec("insert into audit_events(id,org_id,actor_id,action,entity_id,metadata,created_at) select 'proof',org_id,'owner','whatsapp_consent.granted',lead_id,json_object('decision','granted','conversationId',id,'evidenceNote','[RRS-UPDATE] Explicit request from the customer for this WhatsApp status','revision',12),? from conversations",iso(Date.now()));
+ exec("update conversations set version=version+1");advance(100000);await poll();await poll();assert.equal(caseRequests().length,1);assert.equal(calls.length,1);
+});
+example('ordinary lead permission cannot release an old enquiry',async()=>{
+ delete process.env.RRS_WA_SERVICE_POLICY;await send('I need a quote for my Toyota');process.env.RRS_WA_SERVICE_POLICY=JSON.stringify(policy);advance(day+120000);
+ exec("update leads set contact_consent_at=?,contact_consent_version='general'",iso(Date.now()));exec("update conversations set version=version+1");await poll();noSend()
+});
+example('never offer an unavailable template',async()=>{exec("update wa_template_drafts set status='submitted',provider_status='PENDING'");await send('Price of D3H');assert.equal(calls.length,1);assert.ok(!calls[0].text.body.includes('UPDATE RRS-'))});
+example('contact asking for a human does not see an opt-in prompt',async()=>{await send('human');assert.equal(calls.length,1);assert.ok(!calls[0].text.body.includes('UPDATE RRS-'))});

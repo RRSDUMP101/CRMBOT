@@ -1,6 +1,6 @@
 # RRS WhatsApp customer replies
 
-The CRM receives the signed WhatsApp webhook. With the account policy enabled, a new, eligible customer text can receive one service reply without a separate message approval. A customer message never grants ongoing contact consent. Marketing, broadcast, template, proactive follow-up and manual replies still use their existing controls. No historical thread is scanned or replayed.
+The CRM receives the signed WhatsApp webhook. With the account policy enabled, a new, eligible customer text can receive one service reply without a separate message approval. A customer message alone never grants ongoing consent. Marketing, broadcasts and manual replies keep their own controls. The service handles delayed updates in a separate path with an explicit request for one open enquiry. It never replays a chat transcript.
 
 ## Operating the channel
 
@@ -18,3 +18,14 @@ Keep the Worker binding in deployment configuration, outside Git. It is JSON con
 The existing organization daily usage counter is shared with web chat, capped at 100 model requests per Bangkok day or the lower configured amount. A request cap does not measure the USD bill.
 
 Run `node --import tsx --test tests/whatsapp-service.test.mjs tests/rrs-product-guide.test.ts` on Node 24 from the repository root. The service tests bind a fresh in-memory database, generate signed synthetic inputs and replace the entire network transport. No account secret or real recipient is required.
+
+## One WhatsApp status update after 24 hours
+
+The approved message must be the exact `rrs_enquiry_status_v1` English (US) Utility template in the RRS business account. Only the reference code is variable. The template text is never supplied by a model. The application checks the live Meta definition again before it sends. Approval, matching provider ID, category, language, component structure, body and contact evidence are required. A pause, reclassification or changed content blocks delivery. The first delayed message may incur WhatsApp delivery charges.
+
+- On eligible new sales handoffs, the initial English acknowledgement offers an optional single update. The customer can reply `UPDATE RRS-XXXXXXXX` using the reference in the invitation. Only a signed reply on the same conversation to the accepted offer qualifies. The request does not set general contact consent.
+- If the customer explicitly asked for a WhatsApp status update on an older open enquiry through another channel, the CRM Admin can record it through the WhatsApp consent review for that same conversation. Only use the existing consent form when the evidence supports the permission being recorded. Start the evidence note with `[RRS-UPDATE] ` and document the customer's request, when and how it was received. A generic grant is insufficient. Do not enter a grant for a silent customer or on the basis of an incoming enquiry alone.
+- The case must still be open, unassigned and unanswered. The clock runs from the latest customer message. The worker waits at least 24 hours plus one minute. Requests expire after seven days. A later inbound message invalidates the pending update. Human handling, revocation, suppression, opt-out and emergency stop take precedence. The service allows at most one update per case, with a seven-day cooldown per conversation.
+- The response to the template opens a new customer service window. CONTINUE resumes the enquiry, HUMAN requests staff and STOP prevents further contact. Do not send free text outside that window. A template alone cannot reopen it.
+- The internal signed scheduled job checks up to two deliveries per tick. The existing scheduled request must remain enabled. Use `RRS_WA_CASE_MODE=live_v1` for this feature. Remove the variable to disable both invitations and delayed messages without stopping ordinary customer service. The `provision_v1` setup mode can submit the exact template only if both the local record and a provider lookup show it is absent. It never dispatches a customer update. Never retry an unknown submission by deleting its claim.
+- Review `wa_template_drafts` for provider status and `crm_automation_health` for the `wa-enquiry-status` worker. Audit events `wa_case.queued` and `wa_case.result` link a case to the signed request or Admin evidence, with provider receipts stored in CRM. A queued or submitted message is not a delivery receipt.

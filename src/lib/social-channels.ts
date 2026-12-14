@@ -370,7 +370,7 @@ export async function commitSocialWebhook(prepared:ReturnType<typeof prepareSoci
  * Called inside the human reply transaction, immediately after staging the native message INSERT.
  * Automation uses a published Flow or an explicitly enabled, message-bound service policy.
  */
-export async function enqueueSocialReply(c: Executor,orgId: string,conversationId: string,messageId: string,text: string,automation?: {service?:boolean;approvedBy:string;metadata:Record<string,unknown>}): Promise<{commandId:string|null;status:string}> {
+export async function enqueueSocialReply(c: Executor,orgId: string,conversationId: string,messageId: string,text: string,automation?: {service?:boolean;caseUpdate?:boolean;approvedBy:string;metadata:Record<string,unknown>}): Promise<{commandId:string|null;status:string}> {
   const identity=(await c.query('SELECT * FROM social_identities WHERE org_id=$1 AND conversation_id=$2',[orgId,conversationId])).rows[0];
   if(!identity) return {commandId:null,status:'non_social'};
   const existing=(await c.query('SELECT id,status,body FROM social_outbound_commands WHERE org_id=$1 AND message_id=$2',[orgId,messageId])).rows[0];
@@ -385,7 +385,7 @@ export async function enqueueSocialReply(c: Executor,orgId: string,conversationI
   if(identity.provider==='instagram'&&Buffer.byteLength(text,'utf8')>1000)throw new ApiError(400,'Instagram replies are limited to 1000 UTF-8 bytes');
   const id=randomUUID(),time=now(),approvedBy=automation ? automation.approvedBy : conversation.assignee_id;
   await c.query('INSERT INTO social_outbound_commands(id,org_id,identity_id,conversation_id,message_id,provider,account_id,remote_id,body,conversation_version,approved_by,created_at,updated_at) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$12)',[id,orgId,identity.id,conversationId,messageId,identity.provider,identity.account_id,identity.remote_id,text,conversation.version,approvedBy,time]);
-  await c.query("INSERT INTO social_message_provenance(org_id,message_id,provider,account_id,remote_id,provider_type,direction,delivery_status,provider_timestamp,metadata) VALUES($1,$2,$3,$4,$5,'text','out','queued',$6,$7)",[orgId,messageId,identity.provider,identity.account_id,identity.remote_id,time,JSON.stringify(automation ? {...automation.metadata,approval:automation.service?'wa_inbound_v1':'flow',approvedBy,commandId:id} : {approval:'human_reply',approvedBy,commandId:id})]);
+  await c.query("INSERT INTO social_message_provenance(org_id,message_id,provider,account_id,remote_id,provider_type,direction,delivery_status,provider_timestamp,metadata) VALUES($1,$2,$3,$4,$5,'text','out','queued',$6,$7)",[orgId,messageId,identity.provider,identity.account_id,identity.remote_id,time,JSON.stringify(automation ? {...automation.metadata,approval:automation.caseUpdate?'wa_case_update_v1':automation.service?'wa_inbound_v1':'flow',approvedBy,commandId:id} : {approval:'human_reply',approvedBy,commandId:id})]);
   return {commandId:id,status:'queued'};
 }
 
@@ -417,13 +417,14 @@ export async function outboundGuard(c: Executor,command: Row,config:SocialChanne
   const broadcast=await (await import('./broadcast')).broadcastCommandGuard(c,command,config,options);
   if(domestic&&(domestic.actorId!==command.approved_by||domestic.provider!==command.provider||domestic.accountId!==command.account_id||domestic.remoteId!==command.remote_id||domestic.text!==command.body))throw new ApiError(409,'Domestic reviewed command linkage changed');
   if(reviewed&&(reviewed.actorId!==command.approved_by||reviewed.accountId!==command.account_id||reviewed.remoteId!==command.remote_id||reviewed.text!==command.body))throw new ApiError(409,'Reviewed Sale command linkage changed');
+  const caseTemplate=command.provider==='whatsapp'&&!broadcast&&!reviewed&&!domestic?await waService().caseGuard(c,config,command):undefined;
   if(command.provider === 'whatsapp' || command.provider === 'facebook' || command.provider === 'instagram') {
-    if(!(command.provider==='whatsapp'&&(reviewed?.template||broadcast?.template))&&(!Number.isFinite(elapsed) || elapsed < -300_000 || elapsed >= 86_400_000)) throw new ApiError(409,'Verified inbound message required within the 24 hour reply window or an exact reviewed template');
+    if(!(command.provider==='whatsapp'&&(reviewed?.template||broadcast?.template||caseTemplate))&&(!Number.isFinite(elapsed) || elapsed < -300_000 || elapsed >= 86_400_000)) throw new ApiError(409,'Verified inbound message required within the 24 hour reply window or an exact reviewed template');
   } else {
     const friendship=(await c.query("SELECT event_kind FROM social_events WHERE org_id=$1 AND provider='line' AND account_id=$2 AND remote_id=$3 AND event_kind IN ('follow','unfollow') ORDER BY received_at DESC,event_id DESC LIMIT 1",[command.org_id,command.account_id,command.remote_id])).rows[0];
     if(friendship?.event_kind !== 'follow' && (!Number.isFinite(elapsed) || elapsed < -300_000 || elapsed >= 7*86_400_000)) throw new ApiError(409,'Verified LINE follow or inbound within seven days required');
   }
-  const requestedService=command.provider==='whatsapp'&&!broadcast&&!reviewed&&!domestic&&await waService().guard(c,config,command);
+  const requestedService=!!caseTemplate||command.provider==='whatsapp'&&!broadcast&&!reviewed&&!domestic&&await waService().guard(c,config,command);
   if(command.provider === 'whatsapp'&&!requestedService) {
     const lead=(await c.query('SELECT contact_consent_at,contact_consent_version FROM leads WHERE org_id=$1 AND id=$2',[command.org_id,identity.lead_id])).rows[0];
     if(!lead?.contact_consent_at || !lead.contact_consent_version) throw new ApiError(409,'Recorded WhatsApp contact consent evidence required');
@@ -446,7 +447,7 @@ export async function outboundGuard(c: Executor,command: Row,config:SocialChanne
   }
   const message=(await c.query('SELECT role,content,status FROM messages WHERE org_id=$1 AND conversation_id=$2 AND id=$3',[command.org_id,command.conversation_id,command.message_id])).rows[0];
   if(!message || message.role !== 'agent' || message.status !== 'complete' || message.content !== command.body) throw new ApiError(409,'Approved message changed');
-  return controls;
+  return caseTemplate?{...controls,caseTemplate}:controls;
 }
 function providerRequest(config: SocialChannelConfig,command: Row,signal: AbortSignal): {url:string;init:RequestInit} {
   const headers: Record<string,string>={'Content-Type':'application/json',Authorization:'Bearer '+config.accessToken};
@@ -488,7 +489,7 @@ export async function dispatchSocialReply(orgId: string,commandId: string,option
     // Messenger read watermarks compare against the send attempt, never an earlier queued draft time.
     await c.query("UPDATE social_message_provenance SET delivery_status='sending',provider_timestamp=$3 WHERE org_id=$1 AND message_id=$2",[orgId,command.message_id,now()]);
     const reviewed=await (await import('./reviewed-sale-messages')).reviewedSalePayload(c,orgId,commandId);
-    const template=reviewed?.template||await (await import('./broadcast')).broadcastTemplate(c,orgId,commandId)||undefined;
+    const template=control.caseTemplate||reviewed?.template||await (await import('./broadcast')).broadcastTemplate(c,orgId,commandId)||undefined;
     return {...command,status:'sending',attempt_id:attempt,control_epoch:control.epoch,reviewed_template:template,claimed:true};
   });
   if(!claimed.claimed) return {commandId,status:claimed.status};
@@ -496,6 +497,7 @@ export async function dispatchSocialReply(orgId: string,commandId: string,option
   try {
     config=options.readConfig?await options.readConfig():options.config || await (await import('./social-account-runtime')).resolveSocialConfig(orgId,claimed.provider,claimed.account_id);
     checkOutboundConfig(config,claimed);
+    if(claimed.reviewed_template)await waService().verifyOutgoingCase(config,claimed);
     await (await import('./approved-ai-proof')).validateApprovedAiDispatch(orgId,commandId,options.fetch);
     await (await import('./reviewed-sale-messages')).validateReviewedSaleDispatch(orgId,commandId,options.fetch);
     await (await import('./reviewed-domestic-messages')).validateDomesticDispatch(orgId,commandId,options.fetch);
@@ -586,6 +588,9 @@ export async function dispatchPendingSocialReplies(orgId: string,limit=10): Prom
   return {results};
 }
 
+export async function pollCustomerUpdates(config:SocialChannelConfig){
+  return waService().poll(config);
+}
 function waService(){
   return createWhatsAppService({
     db:database,tx:transaction,uuid:randomUUID,hash:digest,timestamp:utc,
