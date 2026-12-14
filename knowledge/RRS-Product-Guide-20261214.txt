@@ -1,0 +1,397 @@
+RRS PRODUCT GUIDE 2026-12-14
+RRS Dump Truck 101 | Product references and vehicle-specific examples | English replies, Thai and English search terms
+Dimensions are in centimetres unless specified. Exterior body dimensions exclude the complete chassis. A vehicle build or package name cannot confirm safe or legal capacity. An order and the latest approved drawing take precedence.
+
+## SERIES
+Find series list|model range|types of tipper|tipper models|dump bed models|models do you offer|รุ่นอะไรบ้าง|รุ่นไหนบ้าง|มีกี่รุ่น|รุ่นดั้ม|รุ่นดั๊ม|กี่แบบ|มีแบบไหน|รุ่นกระบะ|แคตตาล็อก|แค็ตตาล็อก|catalogue|catalog|catalog list|product catalog|product catalogue
+Reply The RRS tipper range includes DL, D1L, D2H, D3H, D4H, D5H and D6H. The body options depend on the truck and cab. Which pickup are you using?
+Notes DL is the low side, D1L Single, D2H Dual, D3H Large, D4H Higher, D5H Steel and D6H Heavy. The D3HTT trailer, cargo bodies and crane bodies are separate families. A model number is not a payload rating.
+Source https://rungruengdump101.com/catalog/
+Source https://rungruengdump101.com/
+
+## DL
+Find DL|trend tipper|treno|คอกเตี้ย|โลว์ไซด์|low side|low stall|กระบะเตี้ย|ไม่มีราว|คอกต่ำ
+Reply The RRS-DL is the low-side tipper with a 40 cm inside height in the published examples. The Revo 4x2 example is 250 by 168 cm inside, while the Hilux Champ 4x2 example is 250 by 170 cm.
+Notes The generic low-side page lists a 254 by 176 cm exterior. Exterior dimensions depend on chassis. The DL differs from the single-rail D1L and special cargo DL1.
+Source https://rungruengdump101.com/trend-tipper-series/
+Source https://rungruengdump101.com/wp-content/uploads/2026/05/%E0%B8%AB%E0%B8%A5%E0%B8%B1%E0%B8%87%E0%B8%A1%E0%B8%B5%E0%B9%80%E0%B8%A5%E0%B8%82-ENG-3-%E0%B8%95%E0%B8%B1%E0%B8%99-scaled.jpg
+Source https://rungruengdump101.com/wp-content/uploads/2026/05/%E0%B8%AB%E0%B8%A5%E0%B8%B1%E0%B8%87%E0%B8%A1%E0%B8%B5%E0%B9%80%E0%B8%A5%E0%B8%82-3-%E0%B8%95%E0%B8%B1%E0%B8%99-ENG-1-scaled.jpg
+
+## D1L
+Find D1L|single series|1 ราว|หนึ่งราว|ราวเดียว|one rail|single rail|คอก1ราว
+Reply RRS-D1L is the Single series with one top rail. The Revo and Hilux Champ 4x2 specification sheets show a 50 cm bed height, but the general page lists 40 cm. Which vehicle and cab should we check?
+Notes The dedicated Revo sheet shows a 250 by 168 cm bed. The Hilux Champ sheet shows 250 by 170 cm. An earlier video calls its example DL1. The special cargo page also uses DL1. Clarify before interpreting that code.
+Source https://rungruengdump101.com/wp-content/uploads/2026/05/%E0%B8%AB%E0%B8%A5%E0%B8%B1%E0%B8%87%E0%B8%A1%E0%B8%B5%E0%B9%80%E0%B8%A5%E0%B8%82-ENG-3-%E0%B8%95%E0%B8%B1%E0%B8%99-scaled.jpg
+Source https://rungruengdump101.com/wp-content/uploads/2026/05/%E0%B8%AB%E0%B8%A5%E0%B8%B1%E0%B8%87%E0%B8%A1%E0%B8%B5%E0%B9%80%E0%B8%A5%E0%B8%82-3-%E0%B8%95%E0%B8%B1%E0%B8%99-ENG-1-scaled.jpg
+Source https://rungruengdump101.com/
+Source https://rungruengdump101.com/cargo-special/
+Video https://www.youtube.com/watch?v=YAwj98U-j7g
+
+## D2H
+Find D2H|DH2|dual series|2 ราว|สองราว|คอกสองราว|two rail|two rails|double rail|คอก2ราว|dual
+Reply RRS-D2H is the two-rail Dual series. The Revo 4x2 example measures 250 by 168 by 60 cm inside, in length, width and height. The Hilux Champ 4x2 version is 170 cm wide inside.
+Notes The main Revo listing is 255 by 176 by 68 cm overall. The product tile also spells the code DH2. The model tables use D2H. Cab and wheelbase can change these dimensions.
+Source https://rungruengdump101.com/
+Source https://rungruengdump101.com/wp-content/uploads/2026/05/%E0%B8%AB%E0%B8%A5%E0%B8%B1%E0%B8%87%E0%B8%A1%E0%B8%B5%E0%B9%80%E0%B8%A5%E0%B8%82-ENG-3-%E0%B8%95%E0%B8%B1%E0%B8%99-scaled.jpg
+Source https://rungruengdump101.com/wp-content/uploads/2026/05/%E0%B8%AB%E0%B8%A5%E0%B8%B1%E0%B8%87%E0%B8%A1%E0%B8%B5%E0%B9%80%E0%B8%A5%E0%B8%82-3-%E0%B8%95%E0%B8%B1%E0%B8%99-ENG-1-scaled.jpg
+Video https://www.youtube.com/watch?v=LegIwyu6sMQ
+Video https://www.youtube.com/watch?v=z1AJ6hkzaRQ
+
+## D3H
+Find D3H|large series|3 ราว|สามราว|คอกสูง|three rail|three rails|high side|tall tipper|คอก3ราว|ทรงสูง
+Reply RRS-D3H is the three-rail Large series. The Revo 4x2 example has an inside length of 250 cm, a width of 168 cm and a height of 80 cm. The exact exterior size depends on the installation.
+Notes The dedicated high-side page lists a 254 cm outside length and the Revo sheet lists 255 cm. Side rails can be customized. RRS describes length choices from 2.2 to 2.5 m and optional stainless rails, mudguards and steps. Confirm for each order.
+Source https://rungruengdump101.com/tall-tipper-pickup/
+Source https://rungruengdump101.com/
+Source https://rungruengdump101.com/wp-content/uploads/2026/05/%E0%B8%AB%E0%B8%A5%E0%B8%B1%E0%B8%87%E0%B8%A1%E0%B8%B5%E0%B9%80%E0%B8%A5%E0%B8%82-ENG-3-%E0%B8%95%E0%B8%B1%E0%B8%99-scaled.jpg
+Video https://www.youtube.com/watch?v=gbwI3Gx1qrA&t=405s
+Video https://www.youtube.com/watch?v=BYypTv5-khI
+
+## D4H
+Find D4H|higher series|4 ราว|สี่ราว|four rail|four rails|คอก4ราว|higher
+Reply The RRS-D4H Higher series shown for the Hilux Champ measures 250 by 170 by 84 cm inside. The body measures 250 by 180 by 92 cm overall, in length, width and height.
+Notes These measurements are for the illustrated Champ body. The outside height is the body height, not the overall vehicle height.
+Source https://rungruengdump101.com/
+Source https://rungruengdump101.com/wp-content/uploads/2026/05/%E0%B8%AB%E0%B8%A5%E0%B8%B1%E0%B8%87%E0%B8%A1%E0%B8%B5%E0%B9%80%E0%B8%A5%E0%B8%82-3-%E0%B8%95%E0%B8%B1%E0%B8%99-ENG-1-scaled.jpg
+Source https://rungruengdump101.com/wp-content/uploads/2026/05/%E0%B8%AB%E0%B8%A5%E0%B8%B1%E0%B8%87%E0%B8%A1%E0%B8%B5%E0%B9%80%E0%B8%A5%E0%B8%82-5-ENG-scaled.jpg
+
+## D5H
+Find D5H|steel series|คอกเหล็ก|5 ราว|ห้าราว|five rail|five rails
+Reply The RRS-D5H Steel series shown on the Isuzu D-Max 4x4 measures 250 by 170 by 88 cm inside. The published outside body dimensions are 250 by 180 by 96 cm.
+Notes These figures apply to the Steel series example. The separate D-Max 5T table covers DL through D3H with other measurements.
+Source https://rungruengdump101.com/
+Source https://rungruengdump101.com/wp-content/uploads/2026/07/ISUZU-%E0%B8%AB%E0%B8%A5%E0%B8%B1%E0%B8%87%E0%B8%A1%E0%B8%B5%E0%B9%80%E0%B8%A5%E0%B8%82-5-%E0%B8%95%E0%B8%B1%E0%B8%99%E0%B8%A0%E0%B8%B2%E0%B8%A9%E0%B8%B2%E0%B9%84%E0%B8%97%E0%B8%A2-scaled.jpg
+
+## D6H
+Find D6H|heavy series|6 ราว|หกราว|คอก6ราว|six rail|six rails|คอกสูงพิเศษ|รั้ว6ราว|ทรงสูงพิเศษ
+Reply The RRS-D6H Heavy series shown on the Hilux Champ has a 250 by 170 cm bed with a 120 cm inside height. The outside body measures 250 by 180 by 128 cm.
+Notes A separate Revo 4x4 demonstration shows a split six-rail frame that can be removed in two sections. The removable design belongs to that order.
+Source https://rungruengdump101.com/
+Video https://www.youtube.com/watch?v=n5qDxIeqa7c&t=206s
+
+## RAILS
+Find ราวถอด|รั้วถอด|ถอดคอก|คอกถอด|ถอดได้|ถอดออก|ถอดราว|removable|split rails|detachable|น็อคดาวน์|น็อกดาวน์
+Reply The RRS Revo D6H demonstration shows six rails split into two removable sections above a 40 cm side panel. The full height on that vehicle was 120 cm from the bed floor. Please confirm the rail design for your order.
+Notes At 3m26s to 4m46s the presenter distinguishes the floor-to-post height from the lower side panel and shows the removable arrangement.
+Source https://rungruengdump101.com/
+Video https://www.youtube.com/watch?v=n5qDxIeqa7c&t=206s
+
+## COMPARE
+Find D2H D3H|2 ราว 3 ราว|สองราว สามราว|2 กับ 3 ราว|สองกับสามราว|2 ราวกับ 3 ราว|D3H D2H|D2H vs D3H
+Reply On the Hilux Revo 4x2 sheet, the D2H has two rails and a 60 cm inside height. The D3H has three rails and an 80 cm inside height. Both examples have a 250 by 168 cm bed floor.
+Notes This is a comparison of two bodies on the same chassis. Other configurations require their own drawings.
+Source https://rungruengdump101.com/wp-content/uploads/2026/05/%E0%B8%AB%E0%B8%A5%E0%B8%B1%E0%B8%87%E0%B8%A1%E0%B8%B5%E0%B9%80%E0%B8%A5%E0%B8%82-ENG-3-%E0%B8%95%E0%B8%B1%E0%B8%99-scaled.jpg
+Source https://rungruengdump101.com/wp-content/uploads/2026/05/%E0%B8%AB%E0%B8%A5%E0%B8%B1%E0%B8%87%E0%B8%A1%E0%B8%B5%E0%B9%80%E0%B8%A5%E0%B8%82-5-%E0%B8%95%E0%B8%B1%E0%B8%99ENG-scaled.jpg
+Source https://rungruengdump101.com/tall-tipper-pickup/
+
+## D3HTT
+Find D3HTT|tipper trailer|trailer|รถพ่วง|ลูกพ่วง|ตัวพ่วง|กระบะพ่วง|พ่วงดั้ม|พ่วงดั๊ม|ลากพ่วง|รถแม่
+Reply RRS-D3HTT is the tipping trailer paired with a pickup in the Triton example. The paired drawing shows a 340 by 168 cm trailer bed with 80 cm sides. Are you asking about the towing pickup or the trailer?
+Notes The 2026 drawing identifies the lead pickup as D3H and the trailer as D3HTT. The 2025 drawing and the main page give different outside dimensions. Confirm the exact revision, towing vehicle and local requirements with staff.
+Source https://rungruengdump101.com/wp-content/uploads/2026/05/%E0%B8%AB%E0%B8%99%E0%B9%89%E0%B8%B2%E0%B8%AB%E0%B8%A5%E0%B8%B1%E0%B8%872-scaled.jpg
+Source https://rungruengdump101.com/wp-content/uploads/2025/07/Specifications-Mitsu-%E0%B8%A5%E0%B8%B9%E0%B8%81%E0%B8%9E%E0%B9%88%E0%B8%A7%E0%B8%87new-2024-01-scaled.jpg
+Source https://rungruengdump101.com/
+Video https://www.youtube.com/watch?v=QBdaxhMRW18&t=566s
+Video https://www.youtube.com/watch?v=Tpu5P1FwgQo
+
+## CAB
+Find extra cab|smart cab|extended cab|double cab|space cab|single cab|แค็บ|แคป|สี่ประตู|4 ประตู|ตอนเดียว|ฐานล้อ|wheelbase|swb|lwb|short bed|กระบะสั้น|แค็ป
+Reply We need the exact pickup model, year, cab and wheelbase to check bed length. A single cab and an extended cab can have different bed dimensions even with the same RRS series.
+Notes The channel contains single-cab, shorter-wheelbase and long-wheelbase examples. None guarantees a fit on a different vehicle.
+Source https://rungruengdump101.com/
+Source https://rungruengdump101.com/catalog/
+Video https://www.youtube.com/watch?v=srcT8iyJfhY
+Video https://www.youtube.com/watch?v=7byVfy_oQgA
+
+## VIGO
+Find vigo|วีโก้|วีโก|วีโก้แชมป์|vigo champ
+Reply The D2H video shows a Toyota Vigo Champ 4x2 with a two-rail tipper. The presenter describes a 2.25 m bed and a 70 cm floor-to-post height for that vehicle. Is yours a Vigo Champ or a Hilux Champ?
+Notes Vigo Champ and Hilux Champ are separate vehicles. The dimensions at 2m44s to 3m47s are an individual conversion, not a general size for D2H.
+Source https://rungruengdump101.com/
+Video https://www.youtube.com/watch?v=SZam38AfHHM&t=164s
+
+## CHAMP
+Find hilux champ|champ|แชมป์|แชมป์เปี้ยน|ไฮลักซ์แชมป์
+Reply The Toyota Hilux Champ 4x2 sheets show a 250 by 170 cm bed floor, with DL, D1L, D2H and D4H side heights of 40, 50, 60 and 84 cm respectively. The separate D6H Heavy example has an inside height of 120 cm.
+Notes The body footprint shown is 250 by 180 cm outside. These figures are specific to the illustrated builds. Ask about wheelbase, current bed and cab before quoting fit. The catalogue also shows Champ cargo cranes.
+Source https://rungruengdump101.com/wp-content/uploads/2026/05/%E0%B8%AB%E0%B8%A5%E0%B8%B1%E0%B8%87%E0%B8%A1%E0%B8%B5%E0%B9%80%E0%B8%A5%E0%B8%82-3-%E0%B8%95%E0%B8%B1%E0%B8%99-ENG-1-scaled.jpg
+Source https://rungruengdump101.com/wp-content/uploads/2026/05/%E0%B8%AB%E0%B8%A5%E0%B8%B1%E0%B8%87%E0%B8%A1%E0%B8%B5%E0%B9%80%E0%B8%A5%E0%B8%82-5-ENG-scaled.jpg
+Source https://rungruengdump101.com/
+Video https://www.youtube.com/watch?v=nNDJoYHM_wk
+Video https://www.youtube.com/watch?v=tMZD_FdFk-4
+Video https://www.youtube.com/watch?v=7byVfy_oQgA
+
+## REVO
+Find hilux revo|revo|รีโว่|รีโว|รีโว่4x2
+Reply The Hilux Revo 4x2 tables show a 250 by 168 cm bed floor. The listed inside heights are 40 cm for DL, 50 cm for D1L, 60 cm for D2H and 80 cm for D3H. Is your pickup a 4x2 or a 4x4?
+Notes The 4x2 body footprint is 255 by 176 cm outside. RRS has also shown a short-wheelbase 4Trex with a front engine drive and a custom stainless floor on a separate 4x2. The 4x2 table does not establish a 4x4 body size.
+Source https://rungruengdump101.com/wp-content/uploads/2026/05/%E0%B8%AB%E0%B8%A5%E0%B8%B1%E0%B8%87%E0%B8%A1%E0%B8%B5%E0%B9%80%E0%B8%A5%E0%B8%82-ENG-3-%E0%B8%95%E0%B8%B1%E0%B8%99-scaled.jpg
+Source https://rungruengdump101.com/wp-content/uploads/2026/05/%E0%B8%AB%E0%B8%A5%E0%B8%B1%E0%B8%87%E0%B8%A1%E0%B8%B5%E0%B9%80%E0%B8%A5%E0%B8%82-5-%E0%B8%95%E0%B8%B1%E0%B8%99ENG-scaled.jpg
+Source https://rungruengdump101.com/wp-content/uploads/2026/07/%E0%B8%AB%E0%B8%A5%E0%B8%B1%E0%B8%87%E0%B8%A1%E0%B8%B5%E0%B9%80%E0%B8%A5%E0%B8%82-ENG-3-%E0%B8%95%E0%B8%B1%E0%B8%99-scaled.jpg
+Video https://www.youtube.com/watch?v=srcT8iyJfhY
+Video https://www.youtube.com/watch?v=WkLdHpwDbNw
+
+## TRAVO
+Find travo|ทราโว่|ทราโว|ทราโหว่|ทราโว่4trex
+Reply The Hilux Travo 4Trex sheets show a 250 by 168 cm bed floor. They list DL, D1L and D2H heights of 40, 50 and 60 cm. The published D3H figures differ, so sales should confirm this height on the build drawing.
+Notes The exterior footprint on these sheets is 255 by 176 cm. Travo also appears in a separate demonstration with its original bed, a tipping mechanism and an aluminium floor. That combination is job-specific.
+Source https://rungruengdump101.com/wp-content/uploads/2026/05/travo-3%E0%B8%95%E0%B8%B1%E0%B8%99%E0%B8%AB%E0%B8%A5%E0%B8%B1%E0%B8%87-eng-scaled.jpg
+Source https://rungruengdump101.com/wp-content/uploads/2026/05/TRAVO-5-%E0%B8%95%E0%B8%B1%E0%B8%99%E0%B8%AB%E0%B8%A5%E0%B8%B1%E0%B8%87-ENG-scaled.jpg
+Source https://rungruengdump101.com/tall-tipper-pickup/
+Video https://www.youtube.com/watch?v=SECMOQnhyGg
+Video https://www.youtube.com/watch?v=M7EgdRS38AM
+
+## TRITON
+Find triton|mitsubishi|ไทรทัน|ไทรตั้น|มิตซู|มิตซูบิชิ|มิตซูบิชิไทรทัน
+Reply The Triton 4WD 5T sheet shows a 250 by 168 cm bed floor and an overall body footprint of 255 by 184 cm. The listed heights for DL, D1L, D2H and D3H are 40, 50, 60 and 80 cm.
+Notes The illustrated 5T suspension includes a floating axle, additional leaf springs, RRS shocks and Lenso XL-6 rims. The pickup in a matched trailer set can have different dimensions.
+Source https://rungruengdump101.com/wp-content/uploads/2026/07/5-%E0%B8%95%E0%B8%B1%E0%B8%99%E0%B8%AB%E0%B8%A5%E0%B8%B1%E0%B8%87-MITSU-scaled.jpg
+Source https://rungruengdump101.com/wp-content/uploads/2026/05/%E0%B8%AB%E0%B8%99%E0%B9%89%E0%B8%B2%E0%B8%AB%E0%B8%A5%E0%B8%B1%E0%B8%872-scaled.jpg
+Video https://www.youtube.com/watch?v=rFvE6SB5fpc
+Video https://www.youtube.com/watch?v=QBdaxhMRW18
+
+## DMAX
+Find d-max|dmax|d max|isuzu|ดีแม็กซ์|ดีแมค|ดีแม็ก|อีซูซุ|อีซูซู|ดีแม๊ก
+Reply The Isuzu D-Max 4x4 5T sheet shows a 250 by 168 cm bed floor for DL through D3H. The separate D5H Steel example measures 250 by 170 by 88 cm inside. Which series are you considering?
+Notes The first sheet gives an overall footprint of 255 by 176 cm and DL, D1L, D2H and D3H heights of 40, 50, 60 and 80 cm. The channel shows separate electric and front-driven examples.
+Source https://rungruengdump101.com/wp-content/uploads/2026/07/ISUZU-%E0%B8%AB%E0%B8%A5%E0%B8%B1%E0%B8%87%E0%B8%A1%E0%B8%B5%E0%B9%80%E0%B8%A5%E0%B8%82-5-%E0%B8%95%E0%B8%B1%E0%B8%99%E0%B8%A0%E0%B8%B2%E0%B8%A9%E0%B8%B2%E0%B9%84%E0%B8%97%E0%B8%A2-scaled.jpg
+Source https://rungruengdump101.com/
+Video https://www.youtube.com/watch?v=SNHSAW3Z8-0
+Video https://www.youtube.com/watch?v=kNcJultSyEI
+
+## FORD
+Find ranger|ford|super duty|superduty|super dump|ฟอร์ด|เรนเจอร์|ซูเปอร์ดิวตี้
+Reply The Ford Super Duty link leads to the RRS Large Series Super Dump sheet. It shows an inside bed of 260 by 180 by 80 cm and a body footprint of 265 by 190 cm. Which Ranger model and wheelbase do you have?
+Notes The sheet describes the Super Dump body, not all Rangers. A next-generation Ranger with a D3H and an SWB flatbed are separate video examples.
+Source https://rungruengdump101.com/wp-content/uploads/2026/07/%E0%B8%AA%E0%B9%80%E0%B8%9B%E0%B8%84%E0%B8%81%E0%B8%A3%E0%B8%B0%E0%B8%9A%E0%B8%B0%E0%B8%9F%E0%B8%AD%E0%B8%A3%E0%B9%8C%E0%B8%94-%E0%B8%A0%E0%B8%B2%E0%B8%A9%E0%B8%B2%E0%B8%AD%E0%B8%B1%E0%B8%87%E0%B8%81%E0%B8%A4%E0%B8%A91-scaled.jpg
+Source https://rungruengdump101.com/
+Video https://www.youtube.com/watch?v=Q6Fgire8Im4
+Video https://www.youtube.com/watch?v=BYypTv5-khI
+Video https://www.youtube.com/watch?v=Ef6AmOa7_jg
+
+## NISSAN
+Find nissan|frontier|navara|นิสสัน|นาวาร่า|ฟรอนเทียร์
+Reply RRS has shown a Nissan Frontier single-cab conversion. Can you share the exact Nissan model, year and cab so the team can check the available options?
+Notes The Frontier case does not establish Navara dimensions or suitability. No current Nissan-specific size table was confirmed in these sources.
+Source https://rungruengdump101.com/
+Video https://www.youtube.com/watch?v=SvhRGEkMCAU
+
+## CUSTOM
+Find stainless|aluminium|aluminum|original bed|original pickup bed|กระบะเดิม|ปูพื้น|พื้นอลูมิเนียม|อะลูมิเนียม|อลูมิเนียม|สแตนเลส|สเตนเลส|สั่งทำ|custom options|บันได|บังโคลน
+Reply RRS has shown a Travo with the original bed and an aluminium floor, and a Revo with a custom stainless steel floor. Other options shown include stainless rails, mudguards and side steps. Which part would you like to customize?
+Notes Panel design, floor material, side rails, steps and guards are separate selections. Materials and availability require confirmation for the specific build.
+Source https://rungruengdump101.com/
+Source https://rungruengdump101.com/tall-tipper-pickup/
+Video https://www.youtube.com/watch?v=SECMOQnhyGg
+Video https://www.youtube.com/watch?v=WkLdHpwDbNw
+Video https://www.youtube.com/watch?v=kwUpaty4Z6g
+
+## SUSPENSION
+Find 3t|5t|3 ton|5 ton|3 tons|5 tons|3 tonne|5 tonne|3 ตัน|5 ตัน|สามตัน|ห้าตัน|floating axle|axle|เพลา|เพลาลอย|แหนบ|ช่วงล่าง|โช้ค|โช๊ค|suspension|leaf spring|shock absorber|3 vs 5|3 กับ 5|3t vs 5t|three ton|five ton|3t and 5t|axles
+Reply The Revo, Hilux Champ and Travo examples show extra leaf springs and RRS shocks in both packages. The 3T sheets retain the factory axle, while the 5T sheets show a floating axle. Sales must confirm the permitted load for each vehicle.
+Notes These are suspension package names. The number of added leaves, wheels and tyres differ by chassis. A hydraulic rating, suspension package and permitted road load are separate values.
+Source https://rungruengdump101.com/wp-content/uploads/2026/05/%E0%B8%AB%E0%B8%A5%E0%B8%B1%E0%B8%87%E0%B8%A1%E0%B8%B5%E0%B9%80%E0%B8%A5%E0%B8%82-ENG-3-%E0%B8%95%E0%B8%B1%E0%B8%99-scaled.jpg
+Source https://rungruengdump101.com/wp-content/uploads/2026/05/%E0%B8%AB%E0%B8%A5%E0%B8%B1%E0%B8%87%E0%B8%A1%E0%B8%B5%E0%B9%80%E0%B8%A5%E0%B8%82-5-%E0%B8%95%E0%B8%B1%E0%B8%99ENG-scaled.jpg
+Source https://rungruengdump101.com/wp-content/uploads/2026/05/%E0%B8%AB%E0%B8%A5%E0%B8%B1%E0%B8%87%E0%B8%A1%E0%B8%B5%E0%B9%80%E0%B8%A5%E0%B8%82-3-%E0%B8%95%E0%B8%B1%E0%B8%99-ENG-1-scaled.jpg
+Source https://rungruengdump101.com/wp-content/uploads/2026/05/%E0%B8%AB%E0%B8%A5%E0%B8%B1%E0%B8%87%E0%B8%A1%E0%B8%B5%E0%B9%80%E0%B8%A5%E0%B8%82-5-ENG-scaled.jpg
+Source https://rungruengdump101.com/wp-content/uploads/2026/05/travo-3%E0%B8%95%E0%B8%B1%E0%B8%99%E0%B8%AB%E0%B8%A5%E0%B8%B1%E0%B8%87-eng-scaled.jpg
+Source https://rungruengdump101.com/wp-content/uploads/2026/05/TRAVO-5-%E0%B8%95%E0%B8%B1%E0%B8%99%E0%B8%AB%E0%B8%A5%E0%B8%B1%E0%B8%87-ENG-scaled.jpg
+Video https://www.youtube.com/watch?v=SNHSAW3Z8-0
+
+## WHEELS
+Find tyres|tires|wheel options|wheels|rims|ล้อแม็ก|ยางรถ|ขนาดยาง|ล้อกระทะ|ยางบรรทุก|lenso|เลนโซ่|ขอบล้อ
+Reply The Revo and Champ 4x2 sheets show steel wheels. Their 3T examples list 225/70 R15 tyres and their 5T examples list 225/75 R15 tyres. Other chassis use different combinations.
+Notes The Travo 4Trex sheets show Lenso Z-03 on the 3T reference and XL-6 on the 5T reference. The Triton 4WD and Isuzu D-Max 4x4 5T sheets also show XL-6. These are catalogue examples, not tyre or wheel recommendations.
+Source https://rungruengdump101.com/wp-content/uploads/2026/05/%E0%B8%AB%E0%B8%A5%E0%B8%B1%E0%B8%87%E0%B8%A1%E0%B8%B5%E0%B9%80%E0%B8%A5%E0%B8%82-ENG-3-%E0%B8%95%E0%B8%B1%E0%B8%99-scaled.jpg
+Source https://rungruengdump101.com/wp-content/uploads/2026/05/%E0%B8%AB%E0%B8%A5%E0%B8%B1%E0%B8%87%E0%B8%A1%E0%B8%B5%E0%B9%80%E0%B8%A5%E0%B8%82-5-%E0%B8%95%E0%B8%B1%E0%B8%99ENG-scaled.jpg
+Source https://rungruengdump101.com/wp-content/uploads/2026/05/%E0%B8%AB%E0%B8%A5%E0%B8%B1%E0%B8%87%E0%B8%A1%E0%B8%B5%E0%B9%80%E0%B8%A5%E0%B8%82-3-%E0%B8%95%E0%B8%B1%E0%B8%99-ENG-1-scaled.jpg
+Source https://rungruengdump101.com/wp-content/uploads/2026/05/%E0%B8%AB%E0%B8%A5%E0%B8%B1%E0%B8%87%E0%B8%A1%E0%B8%B5%E0%B9%80%E0%B8%A5%E0%B8%82-5-ENG-scaled.jpg
+Source https://rungruengdump101.com/wp-content/uploads/2026/05/travo-3%E0%B8%95%E0%B8%B1%E0%B8%99%E0%B8%AB%E0%B8%A5%E0%B8%B1%E0%B8%87-eng-scaled.jpg
+Source https://rungruengdump101.com/wp-content/uploads/2026/05/TRAVO-5-%E0%B8%95%E0%B8%B1%E0%B8%99%E0%B8%AB%E0%B8%A5%E0%B8%B1%E0%B8%87-ENG-scaled.jpg
+Source https://rungruengdump101.com/wp-content/uploads/2026/07/5-%E0%B8%95%E0%B8%B1%E0%B8%99%E0%B8%AB%E0%B8%A5%E0%B8%B1%E0%B8%87-MITSU-scaled.jpg
+Source https://rungruengdump101.com/wp-content/uploads/2026/07/ISUZU-%E0%B8%AB%E0%B8%A5%E0%B8%B1%E0%B8%87%E0%B8%A1%E0%B8%B5%E0%B9%80%E0%B8%A5%E0%B8%82-5-%E0%B8%95%E0%B8%B1%E0%B8%99%E0%B8%A0%E0%B8%B2%E0%B8%A9%E0%B8%B2%E0%B9%84%E0%B8%97%E0%B8%A2-scaled.jpg
+
+## POWER
+Find pto|ปั่นหน้า|ปั่นเครื่อง|ปั๊มปั่น|ปั้มปั่น|ไฟฟ้า|มอเตอร์|ปั๊มไฟฟ้า|electric|pump drive|engine driven|belt driven|hydraulic system|ระบบยก|ระบบดั้ม|ระบบดั๊ม|ไฮดรอลิก|ไฮดรอลิค|ไฮโดรลิค|hydraulics|engine drive
+Reply The electric tipper uses a battery-powered motor to drive the hydraulic system. The front-mounted pump in the RRS Revo video uses engine power through a belt. How often do you expect to tip the bed each day?
+Notes The two Revo examples are shown at 4m36s and 15m08s. RRS calls the belt-driven example front PTO in titles. It is not evidence of a gearbox PTO, an exact lift cycle time or a universal performance advantage.
+Source https://rungruengdump101.com/wp-content/uploads/2026/05/%E0%B8%AB%E0%B8%A5%E0%B8%B1%E0%B8%87%E0%B8%A1%E0%B8%B5%E0%B9%80%E0%B8%A5%E0%B8%82-ENG-3-%E0%B8%95%E0%B8%B1%E0%B8%99-scaled.jpg
+Source https://rungruengdump101.com/
+Video https://www.youtube.com/watch?v=gbwI3Gx1qrA&t=276s
+Video https://www.youtube.com/watch?v=MT5bIz-G3TQ
+Video https://www.youtube.com/watch?v=0Yg5ccLnU38
+
+## MOTOR
+Find md12160|5284-04|rdp-m6|rdp m6|rdpm6|กระบอก|ลูกสูบ|แรงดัน|กี่โวลต์|12v|motor spec|hydraulic cylinder|piston rod|power pack|motor voltage|tank size|motor specifications|กี่วัตต์|มอเตอร์รุ่น|รุ่นมอเตอร์
+Reply The illustrated Revo and Champ electric units use the MD12160 motor, part 5284-04, rated at 12 V and 2 kW with an 8 litre tank. The RDP-M6 example on those sheets has a 50 mm piston rod. Please check the actual equipment label with the team.
+Notes The Ford Super Dump sheet shows a different rod diameter. Pressure values and ratings vary on the site. A component code alone cannot confirm compatibility, settings or load.
+Source https://rungruengdump101.com/wp-content/uploads/2026/05/%E0%B8%AB%E0%B8%A5%E0%B8%B1%E0%B8%87%E0%B8%A1%E0%B8%B5%E0%B9%80%E0%B8%A5%E0%B8%82-ENG-3-%E0%B8%95%E0%B8%B1%E0%B8%99-scaled.jpg
+Source https://rungruengdump101.com/wp-content/uploads/2026/05/%E0%B8%AB%E0%B8%A5%E0%B8%B1%E0%B8%87%E0%B8%A1%E0%B8%B5%E0%B9%80%E0%B8%A5%E0%B8%82-5-ENG-scaled.jpg
+Source https://rungruengdump101.com/wp-content/uploads/2026/07/%E0%B8%AA%E0%B9%80%E0%B8%9B%E0%B8%84%E0%B8%81%E0%B8%A3%E0%B8%B0%E0%B8%9A%E0%B8%B0%E0%B8%9F%E0%B8%AD%E0%B8%A3%E0%B9%8C%E0%B8%94-%E0%B8%A0%E0%B8%B2%E0%B8%A9%E0%B8%B2%E0%B8%AD%E0%B8%B1%E0%B8%87%E0%B8%81%E0%B8%A4%E0%B8%A91-scaled.jpg
+
+## TAILGATE
+Find ฝาท้าย|ฝาข้าง|เปิดท้าย|บานข้าง|เปิดข้าง|tailgate|drop sides|side gate|side panel|เปิดกี่ด้าน|ปากนกแก้ว
+Reply The Vigo Champ example shows a tailgate with two opening modes. The six-rail Revo demonstration also shows opening side panels and removable rails. Which type of access do you need for loading?
+Notes Available latches, side panels and removable sections depend on each body. The Vigo example is discussed at 3m47s and the Revo example at 4m30s.
+Source https://rungruengdump101.com/
+Video https://www.youtube.com/watch?v=SZam38AfHHM&t=227s
+Video https://www.youtube.com/watch?v=n5qDxIeqa7c&t=270s
+Video https://www.youtube.com/watch?v=RQUyw-ri2ng
+
+## LEGACY
+Find mighty x|mighty-x|tiger d4d|sport rider|รถเก่า|รถมือสอง|used truck|older pickup|รีสโตร์|restore|used pickup
+Reply RRS has shown individual conversions of older pickups, including a Toyota Tiger and a Nissan Frontier. The team needs the vehicle year, condition and cab before assessing a new request.
+Notes Past demonstrations do not indicate used vehicle stock, current eligibility, price or lead time.
+Source https://rungruengdump101.com/
+Video https://www.youtube.com/watch?v=OUJym7z2Aaw
+Video https://www.youtube.com/watch?v=SvhRGEkMCAU
+Video https://www.youtube.com/watch?v=Wy9AoILyfMU
+
+## CARGO
+Find cargo|cargo bed|cargo body|flatbed|flat bed|คาร์โก้|คาร์โก|คาโก้|คาโก|พื้นเรียบ|กระบะอเนกประสงค์|กระบะแบน
+Reply RRS offers flat cargo bodies as well as tipping bodies. The general cargo example has an inside bed of 250 by 168 by 40 cm. Are you looking for a flat cargo bed, a rack or a tipping function?
+Notes The general RRS-Cargo page shows an overall 254 by 176 by 40 cm example. Rack, crane and enclosed bodies have separate specifications. Do not assume tipping is included.
+Source https://rungruengdump101.com/cargo/
+Source https://rungruengdump101.com/wp-content/uploads/2025/09/%E0%B8%84%E0%B8%B2%E0%B9%82%E0%B8%81%E0%B9%89-copy-scaled.jpg
+Video https://www.youtube.com/watch?v=1LVAqzrQcuc
+
+## C1
+Find C1|CSP|cargo multi|rack cargo|แร็ค|แร็ก|แรคหลังคา|แร็คหลังคา|โครงหลังคา|ราวหลังคา|roof rack|cargo rack
+Reply The RRS Cargo Multi sheet illustrates a C1 with an overhead rack and a CSP with an open cargo bed. The floor dimensions vary between published versions. Please share the vehicle and the required usable length.
+Notes The drawing shows an inside length of 250 cm, width 168 cm and side height 40 cm for its examples. A different C1 listing shows a 245 by 170 cm floor. Confirm the exact drawing.
+Source https://rungruengdump101.com/wp-content/uploads/2025/09/%E0%B8%84%E0%B8%B2%E0%B9%82%E0%B8%81%E0%B9%89-copy-scaled.jpg
+Source https://rungruengdump101.com/
+
+## DL1
+Find dl1|special cargo|special edition cargo|cargo special|special rack|คาร์โก้พิเศษ|คาร์โก้รุ่นพิเศษ|โรลบาร์|โรบาร์|เหล็กเส้น|แผ่นหลังคา|long materials|roll bar
+Reply The special cargo page shows a body with a rack for long items such as roofing sheets. It lists a 254 cm length, 176 cm width and 40 cm height. The DL1 label also appears on a tipper video, so please confirm which body you mean.
+Notes The special cargo page does not specify interior dimensions. Distinguish cargo DL1 from tipper D1L and check any load securement question with the technical team.
+Source https://rungruengdump101.com/cargo-special/
+Source https://rungruengdump101.com/wp-content/uploads/2025/09/%E0%B8%84%E0%B8%B2%E0%B9%82%E0%B8%81%E0%B9%89-copy-scaled.jpg
+Video https://www.youtube.com/watch?v=YAwj98U-j7g
+
+## BOX
+Find cargo box|enclosed|box truck|carryboy|carry boy|cbl|ตู้ทึบ|ตู้แห้ง|ตู้บรรทุก|ตู้คาร์โก้|ตู้อลูมิเนียม
+Reply RRS shows an enclosed Carryboy CBL cargo box on the Toyota Hilux Revo. The site lists different box dimensions, so we need the exact box version to confirm usable space or door clearance.
+Notes One Revo 4x2 example has an aluminium lining. Box size, lining and rear step should be specified separately. No single clear interior dimension applies to both listings.
+Source https://rungruengdump101.com/
+Video https://www.youtube.com/watch?v=Qcih912hbCU
+
+## ST1
+Find st1|livestock|bull bar|คอกวัว|คอกสัตว์|ขนวัว|ขนปศุสัตว์|คอกสูงขนสัตว์|ST-1
+Reply The RRS-ST1 reference shows a 231 by 157 cm inside floor and a 150 cm cage height. RRS lists the outside body at 235 by 160 by 198 cm. Please confirm the intended use and vehicle.
+Notes The listing labels this body ST1. The cage height and overall body height are measured differently.
+Source https://rungruengdump101.com/
+
+## CRANE
+Find crane|unic|tadano|v100|ติดเครน|เครน|เฮี๊ยบ|เฮี้ยบ|ยูนิค|ทาดาโน|ปั้นจั่น|ยกของ|truck mounted crane
+Reply RRS offers both a tipping bed with a crane and a flat cargo bed with a crane. The published examples include three or four boom sections. Do you also need the bed to tip?
+Notes The tipper sheet illustrates a restored UNIC V100. Other individual builds have used Tadano cranes. Match the crane plate and working radius to a verified load chart with staff. Maximum reach, lift height, permitted load and cargo payload are separate.
+Source https://rungruengdump101.com/wp-content/uploads/2026/05/%E0%B9%80%E0%B8%84%E0%B8%A3%E0%B8%99-revo-%E0%B8%AB%E0%B8%A5%E0%B8%B1%E0%B8%8701-ENG-scaled.jpg
+Source https://rungruengdump101.com/wp-content/uploads/2025/09/%E0%B8%84%E0%B8%B2%E0%B9%82%E0%B8%81%E0%B9%89%E0%B9%80%E0%B8%84%E0%B8%A3%E0%B8%99-copy-1-scaled.jpg
+Source https://rungruengdump101.com/
+Video https://www.youtube.com/watch?v=b4_BtM99lQA
+Video https://www.youtube.com/watch?v=MrdsYbmR1vw
+
+## DC3
+Find dc3|tipper crane three|dump crane 3|ดั้มติดเครน3ท่อน|ดั๊มพ์เครน3ท่อน|tipper crane 3
+Reply The RRS-DC3 tipper crane example has a three-section boom. The Revo sheet shows a 220 by 168 by 40 cm inside bed, while the general crane page shows a longer bed. Please confirm the exact vehicle and layout.
+Notes The dedicated page lists a 250 cm bed, unlike the Revo sheet. Use the tipper versus flatbed function and actual cab to resolve ambiguous codes.
+Source https://rungruengdump101.com/wp-content/uploads/2026/05/%E0%B9%80%E0%B8%84%E0%B8%A3%E0%B8%99-revo-%E0%B8%AB%E0%B8%A5%E0%B8%B1%E0%B8%8701-ENG-scaled.jpg
+Source https://rungruengdump101.com/wp-content/uploads/2025/09/spec%E0%B9%80%E0%B8%84%E0%B8%A3%E0%B8%99-revo-%E0%B8%AB%E0%B8%A5%E0%B8%B1%E0%B8%8701-%E0%B9%80%E0%B8%9E%E0%B8%B4%E0%B9%88%E0%B8%A1%E0%B9%81%E0%B8%AA%E0%B8%87.jpg
+Source https://rungruengdump101.com/dumpcrane/
+Video https://www.youtube.com/watch?v=xvfHnpnkUeI
+
+## DC4
+Find dc4|tipper crane four|dump crane 4|ดั้มติดเครน4ท่อน|ดั๊มพ์เครน4ท่อน|tipper crane 4
+Reply The RRS-DC4 tipper crane example has four boom sections. The Revo sheet shows a 220 by 168 by 40 cm inside bed. The team needs the actual crane model and working radius to check a lift.
+Notes The published height figures vary. A four-section boom alone does not establish the safe working radius or permissible load.
+Source https://rungruengdump101.com/wp-content/uploads/2026/05/%E0%B9%80%E0%B8%84%E0%B8%A3%E0%B8%99-revo-%E0%B8%AB%E0%B8%A5%E0%B8%B1%E0%B8%8701-ENG-scaled.jpg
+Source https://rungruengdump101.com/wp-content/uploads/2025/09/spec%E0%B9%80%E0%B8%84%E0%B8%A3%E0%B8%99-revo-%E0%B8%AB%E0%B8%A5%E0%B8%B1%E0%B8%8701-%E0%B9%80%E0%B8%9E%E0%B8%B4%E0%B9%88%E0%B8%A1%E0%B9%81%E0%B8%AA%E0%B8%87.jpg
+Source https://rungruengdump101.com/
+Video https://www.youtube.com/watch?v=b4_BtM99lQA
+
+## DC3B
+Find dc3b|basket|กระเช้า|ตะกร้า|เครนกระเช้า|รถกระเช้า
+Reply The RRS-DC3B brochure shows a three-section crane with a basket. Please share the intended job and vehicle so the technical team can review the exact equipment and applicable requirements.
+Notes The published images are examples only. No personnel-lifting approval, working height or rated load is established by the picture.
+Source https://rungruengdump101.com/wp-content/uploads/2026/05/%E0%B9%80%E0%B8%84%E0%B8%A3%E0%B8%99-revo-%E0%B8%AB%E0%B8%A5%E0%B8%B1%E0%B8%8701-ENG-scaled.jpg
+Source https://rungruengdump101.com/wp-content/uploads/2025/09/%E0%B8%84%E0%B8%B2%E0%B9%82%E0%B8%81%E0%B9%89%E0%B9%80%E0%B8%84%E0%B8%A3%E0%B8%99-copy-1-scaled.jpg
+
+## CC3
+Find cc3|cargo crane three|cargo crane 3|คาร์โก้เครน3ท่อน
+Reply The Hilux Champ CC3 listing shows a cargo bed with a three-section crane and a 220 by 168 by 40 cm inside bed. Do you want a flat cargo bed or a tipping bed?
+Notes The main page uses CC3 while the earlier Cargo Crane artwork uses DC3. Verify the function and the exact equipment on the order.
+Source https://rungruengdump101.com/
+Source https://rungruengdump101.com/wp-content/uploads/2025/09/%E0%B8%84%E0%B8%B2%E0%B9%82%E0%B8%81%E0%B9%89%E0%B9%80%E0%B8%84%E0%B8%A3%E0%B8%99-copy-1-scaled.jpg
+Video https://www.youtube.com/watch?v=7byVfy_oQgA
+Video https://www.youtube.com/watch?v=MrdsYbmR1vw
+
+## CC4
+Find cc4|cargo crane four|cargo crane 4|คาร์โก้เครน4ท่อน
+Reply The Hilux Champ CC4 listing shows a cargo bed with a four-section crane and a 220 by 168 by 40 cm inside bed. The team needs to verify the crane model before confirming any working height.
+Notes The main page uses CC4 while a Cargo Crane drawing uses DC4. Height figures are inconsistent across references. Confirm the actual crane plate, radius and chart with staff.
+Source https://rungruengdump101.com/
+Source https://rungruengdump101.com/wp-content/uploads/2025/09/%E0%B8%84%E0%B8%B2%E0%B9%82%E0%B8%81%E0%B9%89%E0%B9%80%E0%B8%84%E0%B8%A3%E0%B8%99-copy-1-scaled.jpg
+Video https://www.youtube.com/watch?v=MqWOpn9VKIw
+
+## BOOM
+Find boom sections|boom section|3 sections|4 sections|3 ท่อน|4 ท่อน|สามท่อน|สี่ท่อน|กี่ท่อน|เปรียบเทียบเครน|ชนิดเครน|dc3 dc4|cc3 cc4
+Reply The DC3 and CC3 examples have three boom sections, while the DC4 and CC4 examples have four. The DC tipper and CC cargo listings differ in bed function. What is the load and horizontal working radius you need?
+Notes For the exact model, use the function and crane identification plate. The published three-section and four-section designs do not establish a safe lifting capacity at any given distance.
+Source https://rungruengdump101.com/
+Source https://rungruengdump101.com/wp-content/uploads/2026/05/%E0%B9%80%E0%B8%84%E0%B8%A3%E0%B8%99-revo-%E0%B8%AB%E0%B8%A5%E0%B8%B1%E0%B8%8701-ENG-scaled.jpg
+Source https://rungruengdump101.com/wp-content/uploads/2025/09/%E0%B8%84%E0%B8%B2%E0%B9%82%E0%B8%81%E0%B9%89%E0%B9%80%E0%B8%84%E0%B8%A3%E0%B8%99-copy-1-scaled.jpg
+Video https://www.youtube.com/watch?v=b4_BtM99lQA
+
+## PARTS
+Find spare part|parts|replacement|repair|service interval|maintenance|after sales|service centre|service center|บำรุง|หลังการขาย|อะไหล่|แจ้งซ่อม|ซ่อม|น้ำมันไฮดรอลิ|เช็คระยะ|เช็กระยะ|ซีล|service parts
+Reply For parts or after-sales support, please provide the truck model, year, RRS product code and a photo of the part label if available. The service team can check the correct part and service requirements.
+Notes The website has a parts page and an appointment enquiry channel. The label and service manual govern the actual part and maintenance schedule. Do not give hydraulic repair instructions or confirm availability.
+Source https://rungruengdump101.com/parts-2/
+Source https://rungruengdump101.com/
+Source https://rungruengdump101.com/warranty/
+Video https://www.youtube.com/watch?v=VhrofKTBw8s
+
+## CONTACT
+Find contact|telephone|phone|email|e-mail|opening hours|business hours|call center|line id|line oa|facebook|ติดต่อ|โทร|เบอร์|อีเมล|ไลน์|ไลน์ไอดี|เปิดกี่โมง|ปิดกี่โมง|เวลาทำการ|เวลาเปิด|เฟซบุ๊ก|line contact|โทรศัพท์
+Reply RRS lists sales numbers 081-544-1815 and 085-611-7517, with service hours from 08:00 to 17:00 Thai time. You can also reach the team on LINE at @RRSDUMP or by email at service@rungruengdump101.com.
+Notes The customer service number is 043-514871. The official Facebook handle is @RRSDUMP101. Check holidays before visiting.
+Source https://rungruengdump101.com/
+Source https://rungruengdump101.com/%E0%B8%95%E0%B8%B4%E0%B8%94%E0%B8%95%E0%B9%88%E0%B8%AD%E0%B9%80%E0%B8%A3%E0%B8%B2/
+
+## LOCATION
+Find location|address|directions|map|branch|where are you|where is rrs|roi et|lam luk ka|lamlukka|ร้อยเอ็ด|ลำลูกกา|แผนที่|สาขา|ตั้งอยู่|ที่อยู่|อยู่ที่ไหน|อยู่ไหน|โรงงานอยู่|แผนที่โรงงาน
+Reply The Roi Et location is on Bypass Road in Dong Lan, Mueang Roi Et, Thailand. RRS also lists a Lam Luk Ka branch. Which branch would you like to visit so the team can confirm the correct map pin?
+Notes The address blocks have different house numbers. Use the branch map and ask staff to verify the location before travel. The Lam Luk Ka site lists 098-340-7555.
+Source https://rungruengdump101.com/%E0%B8%95%E0%B8%B4%E0%B8%94%E0%B8%95%E0%B9%88%E0%B8%AD%E0%B9%80%E0%B8%A3%E0%B8%B2/
+Source https://rungruengdump101.com/
+Source https://luk.rungruengdump101.com/
+
+## EXPORT
+Find export|exporting|overseas|destination country|destination port|shipping abroad|ส่งออก|ต่างประเทศ|ท่าเรือ|ประเทศปลายทาง|ส่งไปต่างประเทศ
+Reply RRS handles international enquiries. Please share the destination country, the vehicle model and whether you need a conversion kit or a complete truck. If you know the destination port, please include it.
+Notes This is intake only. The team must check the available configuration, local rules, paperwork, terms and logistics for that destination.
+Source https://rungruengdump101.com/
+Source https://rungruengdump101.com/catalog/
+
+## WARRANTY
+Find warranty|guarantee|claim|รับประกัน|เคลม|ประกันสินค้า|ประกันกี่ปี
+Reply Please keep the delivery document and warranty booklet for your RRS product. The sales or service team will need to check the exact order, delivery date, mileage and affected component.
+Notes The public terms distinguish manufacturing defects from routine maintenance, normal wear, impact damage, unauthorised modifications and misuse. Coverage varies by product and agreement. Sales must confirm.
+Source https://rungruengdump101.com/warranty/
+
+## PRODUCTION
+Find factory|welding|paint system|paintwork|งานเชื่อม|งานสี|โรงงาน|ขั้นตอนผลิต|ผลิตเอง|manufacturer|manufacture|ทำสี
+Reply RRS manufactures and installs pickup bodies in Thailand. The company describes MIG welding with carbon dioxide and a two-component paint system in its product videos. Which finish or application are you considering?
+Notes The exact finish, colour and material depend on the chosen build. The public content does not establish certification for a specific order.
+Source https://rungruengdump101.com/
+Video https://www.youtube.com/watch?v=_m8oVUBAZJQ
+Video https://www.youtube.com/watch?v=gbwI3Gx1qrA
+
+## DETAIL
+Find dimensions|measurements|inside width|inside length|how wide|how high|how tall|how long is|bed size|bed height|size of|ขนาด|มิติ|กว้าง|ยาว|สูงเท่า|ความสูง|ความจุ|พื้นที่กระบะ|สเปก|สเปค
+Reply Which RRS body code and pickup model should I check? We distinguish the usable inside length, width and height from the exterior body dimensions.
+Notes The exact year, cab type, wheelbase and drive layout matter. Use the drawing for that configuration.
+Source https://rungruengdump101.com/catalog/
+Source https://rungruengdump101.com/
