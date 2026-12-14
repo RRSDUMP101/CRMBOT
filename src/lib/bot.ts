@@ -37,7 +37,7 @@ export function summarizeFacts(facts:Record<string,string>) {
 // sections in customer context, citations and model input, including on follow-up.
 const rrsPrefix = 'RRS PRODUCT GUIDE ';
 function rrsNorm(value:string){
-  return value.normalize('NFKC').toLowerCase().replace(/[‑–—_\/-]/g,' ').replace(/\brrs\s*/g,'').replace(/\b(d|dc|cc)\s+(\d)/g,'$1$2').replace(/(\d)\s+(?:tonnes?|tons?|t)\b/g,'$1t').replace(/ดั๊มพ?์?/g,'ดั้ม').replace(/ดั้มพ์/g,'ดั้ม').replace(/\s+/g,' ').trim();
+  return value.normalize('NFKC').toLowerCase().replace(/[‑–—_\/-]/g,' ').replace(/\brrs\s*(?=(?:d|cc|csp|c1|st)\s*\d|dl\b)/g,'').replace(/\b(d|dc|cc)\s+(\d)/g,'$1$2').replace(/(\d)\s+(?:tonnes?|tons?|t)\b/g,'$1t').replace(/ดั๊มพ?์?/g,'ดั้ม').replace(/ดั้มพ์/g,'ดั้ม').replace(/\s+/g,' ').trim();
 }
 function rrsHas(q:string,term:string){
   if(/[\u0e00-\u0e7f]/.test(term)) return q.replaceAll(' ','').includes(term.replaceAll(' ',''));
@@ -97,9 +97,11 @@ function rrsLookup(k:KnowledgeLite,text:string,previous:string){
     if(id==='POWER'&&current.some(r=>['MOTOR','PARTS'].includes(r.id)))score=Math.min(score,24);
     if(id==='CRANE'&&hasBody)score=Math.min(score,22);
     if(id==='VIGO'&&/vigo|วีโก/.test(combined)&&score)score=145;
+    if(id==='RAILS'&&rrsHas(combined,'d6h')&&(/\brevo\b|รีโว|4\s*[x×]\s*4|4wd|4trex/.test(combined))&&!score)score=3;
     if(id==='CARGO'&&current.some(r=>['C1','DL1','BOX','CRANE','CC3','CC4'].includes(r.id)))score=Math.min(score,12);
-    if(id==='CHAMP'&&/hilux champ|แชมป์|แชมป์/.test(q)&&score)score+=4;
+    if(id==='CHAMP'&&/hilux champ|แชมป์/.test(q)&&score)score+=4;
     if(id==='FORD'&&/super duty|superduty|super dump/.test(q)&&score)score+=14;
+    if(id==='LOCATION'&&(/(?:where (?:is|are)|located|location|directions?|address|map).{0,35}(?:factory|plant|branch|workshop|office|headquarters)|(?:factory|plant|branch|workshop|office|headquarters).{0,35}(?:located|location|directions?|address|map)|(?:ที่อยู่|พิกัด|ไป|แผนที่)(?:ของ)?(?:โรงงาน|บริษัท|สาขา)|(?:โรงงาน|บริษัท|สาขา).{0,15}(?:อยู่ไหน|อยู่ที่ไหน|ตั้งอยู่|พิกัด|อยู่จังหวัด)/.test(q)))score=190;
     if(unknown)score=id==='DETAIL'?200:0;
     return {card,score};
   }).filter(r=>r.score>0).sort((a,b)=>b.score-a.score).slice(0,4);
@@ -112,7 +114,7 @@ function rrsLookup(k:KnowledgeLite,text:string,previous:string){
 // The fast path is limited to the exact English passages reviewed for this release.
 // Edits stay behind the standard model validation and the CRM review lifecycle.
 const rrsApprovedCards=new Set(["ba0eab3b74dd98c16bcef4b4b2df2344","eb19ac3aec7a4435054fb1703fd7c2e9","1d5253af33785d54bdfdaa0c638bd234","fa30a482c85c5727fa516675c60c2989","6a1674094acf29dbea788a2e701e3434","65cece8aa58d8b2cd2ffce40745d6c3e","f68eaddc7a1f6f9b15aea0c5974eef83","c4f280873f3dd644e86192b0bb4d4a06","6c40da69d1a2b6802834d0221cefbfe5","2d72ad526cf54eb623aada42bb112125","6b4e242f34e4c83f8eb7bd6ba6bfe4e3","7ddee28220264c8fb30512c7c9ccf7af","2cf7b113e66bcc70681bdb9c7e95438d","31ddf477973dcade66350b6be6323d73","7853f05a4fdadef94af860032dd67b4f","5b9e3bb94d585d6a8626c208435c2d0c","523758c582e85381fabd13ed61bf391a","a1cd89b5855da23fc46681a20f2f5fc0","105773d9c83076622dfcd445ab79fadd","f425c031c4e734a00d6d0a1b5eb23bc3","16388abbf44909485207786fbde4cf19","e6a0ad17b2b42f47a76bf2414d1814ab","3f3c04681421b6a7c1178b04332d68ca","cc893bce4c830c010bc346e2cb7b211c","827dea539bd48376f1abc787bdb38cb0","1d3df6347b009a6fba79dfacb280b840","b42d41e17eef7dc491cc6ac37ae90284","3530b79a3e36cdfb7af26088d89beba5","76c003e47ae624fe598696e5aba79764","7e828f8443e982cfc47f822836075ea0","c0ba3d2927ff5da47244f6a025ed8938","a071a643542797bca9fe16f7b13b5f4c","a1c921d9ded597f78390eb82a8a67d4d","7f8165c4f92813c8111daa4645a7c8e3","5227f7ecef211feca0cb09d8ed1871dd","6bdef846bceb9d2f68e9fc17fa9186c2","af955034fc0d93ee5702f06104668f10","9362e85d1d06101adfe705336e693ae7","c50d9d3f08a511383fa0322c61323248","7b16e5a81b66433702735e05121716cb","3ceb7064fa7bb7ef18817ba07caa613a","3dd87da23dd3f068decc1f6783efea39","590eb4521111c0539cdd2bcab2e618c4","d31a1faeb07900de6895f00aac8cf04b","5c08e1edec4213c23e842a577b7d928e","498def85058d0d64ceb73a1288cb799e"]);
-async function rrsGuideReply(question:string,evidence:KnowledgeLite[]){
+async function rrsGuideReply(question:string,evidence:KnowledgeLite[],previous=""){
   const source=evidence.find(k=>k.content.startsWith(rrsPrefix));
   if(!source)return null;
   const cards=rrsParts(source.content);
@@ -130,30 +132,88 @@ async function rrsGuideReply(question:string,evidence:KnowledgeLite[]){
     return rrsApprovedCards.has(Array.from(new Uint8Array(bytes).slice(0,16)).map(x=>x.toString(16).padStart(2,'0')).join(''));
   };
   if(!(await valid(first.raw)))return null;
-  if(wantsClip) {
-    const clip=first.video;
-    if(clip)return 'Here is an RRS example for this topic. Equipment can vary by vehicle and order. '+clip;
+  if(/thickness|เหล็กหนา|ความหนา|รับแรง|สีอะไร|สีไหน|กี่สี|colo[u]?rs?|kerb weight|tare weight|น้ำหนักตัวกระบะ|รหัสสี|bolt pattern|torque|แรงบิด/.test(q))return 'I need the exact build sheet to confirm that detail. Please share the truck model, year and body code so the team can check.';
+  // Never carry a drawing or a clip across a different chassis or drive layout.
+  const vehicleIds=['CHAMP','REVO','VIGO','TRAVO','DMAX','TRITON','FORD','NISSAN'];
+  const variants=ids.filter(id=>vehicleIds.includes(id)),variant=variants[0];
+  const bodies=ids.filter(id=>['DL','D1L','D2H','D3H','D4H','D5H','D6H'].includes(id)),body=bodies[0];
+  const craneIds=ids.filter(id=>['CC3','CC4','DC3','DC4','DC3B'].includes(id));
+  const isBody=bodies.includes(first.id)||first.id==='COMPARE'||first.id==='VIGO'||first.id==='RAILS';
+  const specific='I do not have a confirmed dimension table for that body and vehicle combination. Please share the cab and wheelbase so the team can check the correct drawing.';
+  const clipMissing='I do not have a verified video for that exact combination. Could you confirm the pickup and body code so the team can check?';
+  const unavailable=wantsClip?clipMissing:specific;
+  const cardFor=(id:string)=>cards.find(c=>c.id===id);
+  const drive=(s:string)=>/\b4\s*[x×]\s*4\b|\b4wd\b|\b4trex\b|ขับสี่|ขับเคลื่อนสี่|ขับเคลื่อน 4 ล้อ|โฟร์วีล/.test(s)?4:/\b4\s*[x×]\s*2\b|\b2wd\b|ขับสอง|ขับเคลื่อนสอง/.test(s)?2:0;
+  const previousQ=rrsNorm(previous);
+  const repeatsVehicle=variant&&cardFor(variant)?.keys.some(t=>rrsHas(previousQ,t));
+  const layout=drive(q)||(repeatsVehicle?drive(previousQ):0);
+  const exterior=/outside|overall|exterior|external|ภายนอก|ยาวรวม|ขนาดรวม|กว้างรวม|สูงรวม/.test(q);
+  const charts:Record<string,string[]>={
+    CHAMP:['DL','D1L','D2H','D4H','D6H'],REVO:['DL','D1L','D2H','D3H'],TRAVO:['DL','D1L','D2H','D3H'],
+    DMAX:['DL','D1L','D2H','D3H','D5H'],TRITON:['DL','D1L','D2H','D3H'],VIGO:['D2H']
+  };
+  if(first.id==='DETAIL'&&rrsCodes(q).length)return 'I cannot verify that model code in the RRS product guide. Please share the code from the drawing and the pickup model.';
+  if(variants.length>1&&dimension)return 'These vehicle sheets have separate measurements. Which pickup model, cab and drive layout should we check first?';
+  if(variant&&craneIds.length&&first.id==='VIGO')return unavailable;
+  if(isBody&&!variant&&layout===4&&body==='D6H'&&bodies.length===1&&!wantsClip){const rails=cardFor('RAILS');return rails&&await valid(rails.raw)?rails.reply:specific;}
+  if(isBody&&!variant&&layout===4&&['DL','D1L','D2H','D3H','D4H'].includes(body))return unavailable;
+  if(isBody&&!variant&&layout===2&&body==='D5H')return unavailable;
+  if(variant&&body&&isBody){
+    const row=cardFor(variant);
+    if(!row||!await valid(row.raw))return null;
+    if(variant==='REVO'&&body==='D6H'&&bodies.length===1&&layout!==2){
+      const rails=cardFor('RAILS');
+      if(!rails||!await valid(rails.raw))return unavailable;
+      const example=cardFor('D6H');
+      if(!example||!await valid(example.raw))return null;
+      if(!wantsClip)return 'The RRS Revo 4x4 D6H video shows six rails in two removable sections, with 120 cm from the floor to the top and a 40 cm lower side panel. The exact bed length and width need the drawing for your cab.';
+      return 'This is the Revo 4x4 D6H example with removable rails. '+example.video;
+    }
+    if(variant==='FORD'&&body==='D3H'&&bodies.length===1&&wantsClip&&!layout&&row.raw.includes('Video https://www.youtube.com/watch?v=BYypTv5-khI'))return 'Here is the RRS Ranger D3H example. The equipment depends on the order. https://www.youtube.com/watch?v=BYypTv5-khI';
+    if(bodies.some(b=>!charts[variant]?.includes(b)))return unavailable;
+    if(variant==='VIGO'&&layout!==4&&body==='D2H'&&!wantsClip)return row.reply;
+  }
+  if(layout&&variant&&(isBody||first.id===variant||first.id==='WHEELS'||first.id==='SUSPENSION')){
+    if(layout===4&&['CHAMP','REVO','VIGO'].includes(variant))return wantsClip?clipMissing:'The 4x2 sheet does not confirm this 4x4 configuration. Please share the cab and wheelbase so the team can check the correct drawing.';
+    if(layout===2&&['TRAVO','TRITON','DMAX'].includes(variant))return wantsClip?clipMissing:'The 4WD sheet does not confirm this 4x2 configuration. Please share the cab and wheelbase so the team can check the correct drawing.';
+  }
+  if(craneIds.length&&variant&&craneIds.some(c=>c.startsWith('CC')?variant!=='CHAMP':variant!=='REVO')&&(dimension||wantsClip))return unavailable;
+  if(first.id==='RAILS'&&((body&&body!=='D6H')||(variant&&variant!=='REVO')||layout===2))return wantsClip?clipMissing:'The removable six-rail design is documented on a Revo D6H. The team will need to check your specific rail layout before confirming it.';
+  if(wantsClip){
+    if(bodies.length>1||craneIds.length>1)return clipMissing;
+    if(variant&&body&&isBody&&variant!=='VIGO'&&!(variant==='REVO'&&body==='D3H'))return clipMissing;
+    if(first.id==='D6H'&&layout===2)return clipMissing;
+    if(first.id==='D6H')return 'This RRS video shows the Revo 4x4 D6H with removable rails. Equipment varies by vehicle and order. '+first.video;
+    if(first.id==='D3H'&&layout===4)return clipMissing;
+    if(first.id==='POWER'&&variant&&variant!=='REVO')return clipMissing;
+    if(first.video)return 'Here is an RRS example for this topic. Equipment can vary by vehicle and order. '+first.video;
     return 'I do not have a verified video for this exact configuration. Which vehicle or body would you like to see?';
   }
-  const variant=ids.find(id=>['CHAMP','REVO','VIGO','TRAVO','DMAX','TRITON','FORD','NISSAN'].includes(id));
-  const body=ids.find(id=>['DL','D1L','D2H','D3H','D4H','D5H','D6H'].includes(id));
-  if(/thickness|เหล็กหนา|ความหนา|รับแรง|สีอะไร|สีไหน|กี่สี|colo[u]?rs?|kerb weight|tare weight|น้ำหนักตัวกระบะ|รหัสสี|bolt pattern|torque|แรงบิด/.test(q))return 'I need the exact build sheet to confirm that detail. Please share the truck model, year and body code so the team can check.';
-  if(first.id==='DETAIL'&&rrsCodes(q).length)return 'I cannot verify that model code in the RRS product guide. Please share the code from the drawing and the pickup model.';
-  if(first.id==='COMPARE'&&variant&&variant!=='REVO'){
-    const vehicle=cards.find(c=>c.id===variant);
-    if(vehicle&&await valid(vehicle.raw))return vehicle.reply;
+  if(isBody&&bodies.length>1){
+    if(first.id==='COMPARE'&&bodies.length===2&&(!variant||variant==='REVO'))return first.reply;
+    if(variant){
+      if(variant==='DMAX')return 'The D-Max 4x4 5T table shows DL, D1L, D2H and D3H at 40, 50, 60 and 80 cm on a 250 by 168 cm floor. The separate D5H example measures 250 by 170 by 88 cm inside.';
+      return cardFor(variant)?.reply||null;
+    }
+    return 'Those bodies are shown on different vehicle configurations. Which pickup, cab and drive layout should I use for the comparison?';
   }
-  if(first.id==='D3H'&&(!variant||variant==='REVO')&&/outside|overall|external|ภายนอก|ยาวรวม|ขนาดรวม/.test(q))return 'The high-side page lists 254 cm overall, while the Revo 4x2 sheet lists 255 cm. Please share the chassis and cab so the team can confirm the drawing for your truck.';
+  if(craneIds.length===2&&craneIds.every(id=>id!=='DC3B')&&craneIds.some(id=>id.startsWith('CC'))&&craneIds.some(id=>id.startsWith('DC'))){
+    for(const code of craneIds){const row=cardFor(code);if(!row||!await valid(row.raw))return null;}
+    return 'The DC series combines a crane with a tipping bed. The CC series has a cargo bed with a crane. In these examples, 3 means three boom sections and 4 means four. Do you need the bed to tip?';
+  }
+  if(first.id==='D3H'&&(!variant||variant==='REVO')&&exterior)return 'The high-side page lists 254 cm overall, while the Revo 4x2 sheet lists 255 cm. Please share the chassis and cab so the team can confirm the drawing for your truck.';
+  if(first.id==='D2H'&&(!variant||variant==='REVO')&&exterior)return 'The Hilux Revo 4x2 D2H example measures 255 by 176 by 68 cm outside and 250 by 168 by 60 cm inside, in length, width and height. The exact dimensions depend on the cab and wheelbase.';
+  if(first.id==='WHEELS'&&variant){
+    if(variant==='TRAVO')return 'The Travo 4Trex sheet shows Lenso Z-03 wheels for the 3T example and XL-6 for the 5T example. Please confirm the actual wheel and tyre combination with the team.';
+    if(variant==='TRITON'||variant==='DMAX')return 'The Triton 4WD and D-Max 4x4 5T sheets show Lenso XL-6 wheels. The team must confirm the tyre size for the exact build.';
+    if(variant!=='REVO'&&variant!=='CHAMP')return 'The wheel and tyre combinations depend on the vehicle. Please share the exact cab and drive layout so sales can check your build sheet.';
+  }
+  if(first.id==='MOTOR'&&variant&&!['REVO','CHAMP'].includes(variant))return 'The motor and cylinder examples differ by vehicle. Please share the unit label and vehicle model for a parts check.';
   if(first.id==='SUSPENSION'&&variant&&['TRITON','DMAX','FORD','NISSAN','VIGO'].includes(variant)&&suspension)return 'The suspension package depends on the exact model and drivetrain. Please share your vehicle year, cab and drive layout so sales can check the axle and leaf spring specification.';
-  if(body&&variant&&/^(?:DL|D1L|D[2-6]H)$/.test(first.id)){
-    const vehicle=cards.find(c=>c.id===variant);
-    if(!vehicle||!await valid(vehicle.raw))return null;
-    if((variant==='TRAVO'&&body==='D3H')||(variant==='CHAMP'&&body==='D2H')||(variant==='TRITON'||variant==='DMAX')&&['DL','D1L','D2H','D3H'].includes(body))return vehicle.reply;
-    const known:Record<string,string[]>={CHAMP:['DL','D1L','D2H','D4H','D6H'],REVO:['DL','D1L','D2H','D3H'],TRAVO:['DL','D1L','D2H','D3H'],DMAX:['DL','D1L','D2H','D3H','D5H'],TRITON:['DL','D1L','D2H','D3H']};
-    if(!known[variant]?.includes(body))return 'I do not have a confirmed dimension table for that body and vehicle combination. Please share the cab and wheelbase so the team can check the correct drawing.';
-    if(['CHAMP','TRAVO'].includes(variant)&&['DL','D1L'].includes(body))return vehicle.reply;
+  if(body&&variant&&bodies.includes(first.id)){
+    if(variant==='DMAX'&&body!=='D5H')return 'The D-Max 4x4 5T drawing lists a 250 by 168 cm inside floor. Its DL, D1L, D2H and D3H heights are 40, 50, 60 and 80 cm respectively. The outside footprint is 255 by 176 cm.';
+    if(variant==='TRITON'||variant==='TRAVO'||(variant==='CHAMP'&&['DL','D1L','D2H'].includes(body)))return cardFor(variant)?.reply||null;
   }
-  if(variant==='REVO'&&/\b4\s*[x×]\s*4\b|4wd|4trex/.test(q)&&(dimension||first.id==='REVO'))return 'The Revo 4x2 table does not establish the dimensions of a 4x4 build. Which cab and wheelbase do you have?';
   if(first.id==='CRANE'&&/restored|rebuild|rebuilt|new crane|มือสอง|มือ 2|เครนใหม่|สภาพเครน/.test(q))return 'The RRS tipper crane sheet shows a restored UNIC V100. Sales will need to confirm the crane model and condition for your order.';
   if(first.id==='CONTACT'&&/043|call cent|ลูกค้าสัมพันธ์/.test(q))return 'The RRS customer service number in Thailand is 043-514871.';
   if(first.id==='LOCATION'&&/โทร|เบอร์|phone|call|contact/.test(q)&&/ลำลูกกา|lam luk ka|lamlukka/.test(q))return 'The RRS Lam Luk Ka branch lists 098-340-7555 as its contact number.';
@@ -301,7 +361,7 @@ export async function* generateReply(input:BotInput):AsyncGenerator<BotChunk> {
   const latest=[...input.history].reverse().find(m=>m.role==='user')?.content||'';
   const previous=input.history.filter(m=>m.role==='user').at(-2)?.content||'';
   const evidence=selectKnowledge(latest,input.knowledge,previous);
-  const policyReply=guardedReply(normalize(rrsPriceGuard(latest))) || (providerName()==='openai' ? (vehicleChecklist(latest,evidence) || await rrsGuideReply(latest,evidence) || approvedRange(latest,evidence)) : null);
+  const policyReply=guardedReply(normalize(rrsPriceGuard(latest))) || (providerName()==='openai' ? (vehicleChecklist(latest,evidence) || await rrsGuideReply(latest,evidence,previous) || approvedRange(latest,evidence)) : null);
   // Sensitive commitments and unsupported questions never rely on a generative guess.
   if(providerName()==='demo'||policyReply||(!evidence.length&&!Object.keys(extractFacts(latest,{})).length)) {
     if (providerName()==='openai' && policyReply) {if(!input.signal?.aborted)yield {text:policyReply};return;}
