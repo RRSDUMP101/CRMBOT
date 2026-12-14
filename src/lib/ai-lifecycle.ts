@@ -160,6 +160,16 @@ export async function aiRuntimeContext(orgId:string,key:string,text:string,c:Exe
   const active=profile?.status==='active'&&profile.source_fingerprint===hash;
   return {active:!!active,handoff:!!rule||!active||!sources.length,personality:String(profile?.personality||''),sources,fingerprint:hash,reason:rule?'scenario_handoff':!active?'not_activated':!sources.length?'no_approved_sources':''};
 }
+function evaluationCode(failure: unknown): string {
+  if (!(failure instanceof Error)) return 'evaluation_failed';
+  if (typeof failure.cause === 'string' && /^openai_(http_[45]\d\d|incomplete)$/.test(failure.cause)) return failure.cause;
+  if (failure.name === 'AbortError' || failure.name === 'TimeoutError') return 'evaluation_timeout';
+  if (failure.name === 'SyntaxError') return 'evaluation_format';
+  if (failure.name === 'TypeError') return 'evaluation_transport';
+  if ('reason' in failure && (failure.reason === 'invalid_response' || failure.reason === 'language_review')) return failure.reason;
+  return 'evaluation_failed';
+}
+
 export async function evaluateAi(staff:Staff,input:Record<string,unknown>){
   requireAdmin(staff);fields(input,['scope','prompt','expectedHandoff','applicability']);const key=scope(input.scope),prompt=str(input.prompt,'คำถามทดสอบ',2000,true);
   if(typeof input.expectedHandoff!=='boolean')throw new ApiError(400,'ระบุผลส่งต่อที่คาดหวัง');
@@ -169,7 +179,7 @@ export async function evaluateAi(staff:Staff,input:Record<string,unknown>){
   if(handoff)answer='ส่งต่อเจ้าหน้าที่เพื่อยืนยันข้อมูล';
   else if(providerName()==='disabled')error='ai_provider_disabled';
   else if(providerName()==='sale_gateway'&&key!=='web')error='evaluation_scope_unsupported';
-  else try{for await(const chunk of generateReply({turn:{orgId:staff.orgId,requestId:randomUUID(),purpose:'evaluation',conversationId:null},history:[{role:'user',content:prompt}],facts:{},knowledge:selected,settings:{botName:'RRS',personality:profile.personality,businessHours:'',handoffRule:'ส่งต่อให้ผู้มีสิทธิ์อนุมัติราคา ส่วนลด การชำระเงิน และวันส่งมอบ',aiEnabled:true},signal:AbortSignal.timeout(providerName()==='sale_gateway'?65000:15000)})){if(chunk.text)answer+=chunk.text;if(chunk.modelIdentity)modelIdentity=chunk.modelIdentity;if(answer.length>10000)throw new Error('too_long');}}catch{error='evaluation_failed';}
+  else try{for await(const chunk of generateReply({turn:{orgId:staff.orgId,requestId:randomUUID(),purpose:'evaluation',conversationId:null},history:[{role:'user',content:prompt}],facts:{},knowledge:selected,settings:{botName:'RRS',personality:profile.personality,businessHours:'',handoffRule:'ส่งต่อให้ผู้มีสิทธิ์อนุมัติราคา ส่วนลด การชำระเงิน และวันส่งมอบ',aiEnabled:true},signal:AbortSignal.timeout(providerName()==='sale_gateway'?65000:15000)})){if(chunk.text)answer+=chunk.text;if(chunk.modelIdentity)modelIdentity=chunk.modelIdentity;if(answer.length>10000)throw new Error('too_long');}}catch(failure){error=evaluationCode(failure);}
   const passed=!error&&!!answer&&handoff===input.expectedHandoff,id=randomUUID(),citations=selected.map(x=>({id:x.id,version:x.version,title:x.title}));
   await transaction(staff.orgId,async c=>{const fresh=(await c.query('SELECT revision FROM ai_profiles WHERE org_id=$1 AND scope=$2',[staff.orgId,key])).rows[0];if(fresh?.revision!==profile.revision||fingerprint(await approvedSources(staff.orgId,key,c))!==hash)throw new ApiError(409,'ข้อมูลเปลี่ยนระหว่างทดสอบ กรุณาทดสอบอีกครั้ง');await c.query('INSERT INTO ai_evaluations(id,org_id,scope,revision,source_fingerprint,prompt,answer,citations,handoff,passed,error_code,created_by,created_at) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13)',[id,staff.orgId,key,profile.revision,hash,prompt,answer,JSON.stringify(citations),handoff,passed,error,staff.id,at()]);await audit(c,staff,'ai.evaluation',id);},staff);
   return {id,answer,citations,handoff,passed,error,mode:'sandbox',provider:providerName(),modelIdentity:error?undefined:modelIdentity};
