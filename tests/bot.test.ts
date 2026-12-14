@@ -111,3 +111,31 @@ test('short English RRS product replies are recognized without accepting mixed-l
     assert.equal(isEnglishCustomerReply(text),false,text);
   }
 });
+
+test('approved vehicle checklist works for Thai and English intake and yields to pricing guards',async()=>{
+  const previous=process.env.AI_PROVIDER, oldFetch=globalThis.fetch;
+  process.env.AI_PROVIDER='openai';
+  globalThis.fetch=async()=>{throw new Error('unexpected network request');};
+  try{
+    const question='ถ้าสนใจกระบะดั๊มพ์คอกสูงสำหรับส่งออก ต้องแจ้งข้อมูลรถอะไรบ้างครับ';
+    const source={id:'qa',title:'RRS',tags:['กระบะ','vehicle'],version:2,content:'For a new enquiry, useful details are the work the truck will do, vehicle make and model, year and cab type, quantity, and the destination country. For export, the destination port is helpful if known.'};
+    const ask=async(text:string)=>{
+      let answer='';
+      for await (const c of generateReply({history:[{role:'user',content:text}],knowledge:[source],facts:{},settings})){
+        assert.equal(c.usage,undefined);
+        answer+=c.text||'';
+      }
+      return answer;
+    };
+    const answer=await ask(question);
+    assert.match(answer,/make, model, year and cab type/);
+    assert.match(answer,/destination port/);
+    assert.equal(await ask('What vehicle details do you need?'),answer);
+    assert.match(await ask(question+' ราคาเท่าไหร่'),/must confirm price/i);
+    source.content='Other approved material';
+    await assert.rejects(()=>ask(question),/unexpected network request|ยังไม่ได้ตั้งค่า AI provider/);
+  } finally {
+    globalThis.fetch=oldFetch;
+    if(previous===undefined)delete process.env.AI_PROVIDER;else process.env.AI_PROVIDER=previous;
+  }
+});
