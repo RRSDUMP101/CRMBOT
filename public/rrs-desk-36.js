@@ -175,9 +175,27 @@
     if(!panels.includes(ev.target))return;
     if(ev.target!==active){active=ev.target;renderPager();}else paint();
   },true);
+  function customer(){
+    const client=find(document,'.customer-page');
+    if(!client||client.hasAttribute('data-rrs-chat')||!find(client,'.customer-layout')) return;
+    const controls=create('div','desk-switch');
+    controls.setAttribute('role','group');
+    controls.setAttribute('aria-label',t('ติดต่อ RRS','Contact RRS'));
+    const chat=create('button','',t('แชท','Chat')),forms=create('button','',t('ติดต่อและนัดหมาย','Contact & appointments'));
+    function show(value){
+      client.dataset.rrsChat=value;
+      chat.setAttribute('aria-pressed',String(value==='chat'));
+      forms.setAttribute('aria-pressed',String(value==='forms'));
+    }
+    chat.onclick=()=>show('chat');forms.onclick=()=>show('forms');
+    controls.append(chat,forms);
+    find(client,'.customer-layout').before(controls);
+    show('chat');
+  }
   function sync(){
     frame=0;
-    const main=find(document,'.rrs-staff-desk .rrs-main,.rrs-staff-desk .dom-main,.workspace.rrs-workspace #workspace-main');
+    customer();
+    const main=find(document,'.rrs-staff-desk .rrs-main,.rrs-staff-desk .dom-main,.workspace.rrs-workspace #workspace-main')||find(document,'#operator-content');
     if(!main){bar.remove();observe([]);workspace=null;screen=null;return;}
     screen=main;
     const shell=main.parentElement;
@@ -202,7 +220,7 @@
   }
   new MutationObserver(records=>{
     if(records.some(r=>!bar.contains(r.target)&&!r.target.closest?.('.desk-page-mini')))refresh();
-  }).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['hidden','open','aria-current','aria-pressed','class','data-pane','data-service']});
+  }).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['hidden','open','aria-current','aria-pressed','class','data-pane','data-service','data-rrs-chat']});
   window.addEventListener('resize',refresh);
   window.addEventListener('hashchange',refresh);
   window.addEventListener('popstate',refresh);
