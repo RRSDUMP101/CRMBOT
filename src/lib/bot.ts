@@ -121,6 +121,17 @@ async function readOpenAIMessage(response: Response): Promise<BotChunk[]> {
   return chunks;
 }
 
+// A general range question can be answered verbatim from the published product overview.
+// Revisions that remove the paragraph invalidate this answer automatically.
+function approvedRange(question: string, evidence: KnowledgeLite[]): string | null {
+  const overview = /\b(?:what|which) (?:kinds?|types?|styles?|models?|range|products?|options?|(?:pickup )?(?:dump|tipper) bod(?:y|ies)|trucks?)\b|\b(?:product range|what (?:do you|does rrs) (?:make|offer|sell|build))\b|(?:มี|ผลิต|ทำ)(?:กระบะ|รถ|รุ่น|สินค้า|แบบ|ประเภท|ดั๊มพ์|ดั้มพ์|อะไร).{0,40}(?:บ้าง|แบบไหน|กี่แบบ|กี่รุ่น|อะไร)|กระบะ.{0,28}(?:กี่แบบ|แบบไหนบ้าง|กี่รุ่น)/i;
+  const product = /\b(?:rrs|tipper|dump|pickup|cargo|truck|trucks|crane|bodies)\b|กระบะ|ดั๊มพ์|ดั้มพ์|คาร์โก้|เครน/i;
+  const other = /warrant|payment|quot(?:e|ation)|refund|delivery|lead time|shipping|export|how much|how long|fitment|fit my|which vehicle|what vehicle|documents?|human|complain|specifications?|ประกัน|ชำระ|มัดจำ|เสนอราคา|ร้องเรียน|เจ้าหน้าที่|ขอส่วนลด|ขนส่ง|ส่งมอบ|ส่งออก|คืนเงิน|ติดตั้งได้ไหม|สเป[กค]/i;
+  if (!overview.test(question) || !product.test(question) || other.test(question)) return null;
+  const paragraph = 'RRS manufactures and installs pickup dump bodies in Thailand. The product range includes low-side and high-side tipper bodies, cargo bodies and dump bodies with a crane. RRS also offers complete converted pickup trucks.';
+  return evidence.some(k => k.content.trimStart().startsWith(paragraph)) ? paragraph : null;
+}
+
 // A fixed intake checklist is available only with matching, approved web evidence.
 // Never send a partially generated message or treat this as a technical recommendation.
 function vehicleChecklist(question: string, approved: KnowledgeLite[]): string | null {
@@ -141,7 +152,7 @@ export async function* generateReply(input:BotInput):AsyncGenerator<BotChunk> {
   if(providerName()==='disabled')throw new Error('AI is disabled; conversations must be handled by staff');
   const latest=[...input.history].reverse().find(m=>m.role==='user')?.content||'';
   const evidence=selectKnowledge(latest,input.knowledge);
-  const policyReply=guardedReply(normalize(latest)) || (providerName()==='openai' ? vehicleChecklist(latest,evidence) : null);
+  const policyReply=guardedReply(normalize(latest)) || (providerName()==='openai' ? (vehicleChecklist(latest,evidence) || approvedRange(latest,evidence)) : null);
   // Sensitive commitments and unsupported questions never rely on a generative guess.
   if(providerName()==='demo'||policyReply||(!evidence.length&&!Object.keys(extractFacts(latest,{})).length)) {
     const reply=policyReply||demoReply(input);
