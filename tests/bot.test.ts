@@ -62,3 +62,52 @@ test('complete replies are checked for English, including languages using Latin 
   for(const text of ['On a le prix du camion.', 'Sí, el precio es alto.', 'We can check the price. El precio es alto.', 'Thank you. รอสักครู่'])assert.equal(isEnglishCustomerReply(text),false,text);
   for(const text of ['Hello.', 'Thank you!', 'We can check the price.', 'Approved payload is two tonnes.'])assert.equal(isEnglishCustomerReply(text),true,text);
 });
+
+test('web chat JSON mode validates the final English message and counts usage',async()=>{
+  const original=globalThis.fetch;
+  const before={...process.env};
+  Object.assign(process.env,{AI_PROVIDER:'openai',OPENAI_RESPONSE_MODE:'json',OPENAI_MODEL:'gpt-6-luna',
+    OPENAI_API_KEY:'test-placeholder-not-a-key',AI_INPUT_USD_PER_MILLION:'0.10',AI_OUTPUT_USD_PER_MILLION:'0.50'});
+  try {
+    const sample={status:'completed',model:'gpt-6-luna',usage:{input_tokens:100,output_tokens:20},
+      output:[{type:'reasoning'},{type:'message',role:'assistant',status:'completed',content:[{type:'output_text',text:'Our sales team can check your vehicle.'}]}]};
+    const run=async()=>{
+      const chunks=[];
+      for await(const chunk of generateReply({history:[{role:'user',content:'hydraulic kit'}],facts:{product:'kit'},knowledge,settings}))chunks.push(chunk);
+      return chunks;
+    };
+    globalThis.fetch=async(url,init)=>{
+      assert.equal(url,'https://api.openai.com/v1/responses');
+      const body=JSON.parse(String(init?.body));
+      assert.equal(body.store,false);assert.equal(body.stream,false);assert.equal(body.reasoning.effort,'none');
+      assert.equal(JSON.parse(body.input[0].content).approved_evidence[0].id,'k1');
+      return Response.json(sample);
+    };
+    const result=await run();
+    assert.equal(result[0].text,'Our sales team can check your vehicle.');
+    assert.deepEqual(result[0].modelIdentity,{provider:'openai',model:'gpt-6-luna'});
+    assert.equal(result[1].usage?.estimatedCostUsd,0.00002);
+    for(const invalid of [{...sample,status:'incomplete'},{...sample,output:[]},{...sample,model:''},
+      {...sample,output:[{type:'message',role:'assistant',content:[{type:'refusal'}]}]},
+      {...sample,output:[{type:'message',role:'assistant',content:[{type:'output_text',text:'ข้อความภาษาไทย'}]}]}]){
+      globalThis.fetch=async()=>Response.json(invalid);
+      await assert.rejects(run);
+    }
+    globalThis.fetch=async()=>new Response('private provider response',{status:429});
+    await assert.rejects(run,(e:unknown)=>e instanceof Error && e.cause==='openai_http_429' && !e.message.includes('private'));
+  } finally {
+    globalThis.fetch=original;
+    for(const key of ['AI_PROVIDER','OPENAI_RESPONSE_MODE','OPENAI_MODEL','OPENAI_API_KEY','AI_INPUT_USD_PER_MILLION','AI_OUTPUT_USD_PER_MILLION']){
+      if(before[key]===undefined) delete process.env[key]; else process.env[key]=before[key];
+    }
+  }
+});
+
+test('short English RRS product replies are recognized without accepting mixed-language answers',()=>{
+  for (const text of ['Yes, RRS offers cargo bodies.', 'We also offer cargo bodies for pickup trucks.', 'RRS manufactures and installs pickup dump bodies in Thailand.']) {
+    assert.equal(isEnglishCustomerReply(text),true,text);
+  }
+  for (const text of ['Yes, RRS offers cargo bodies. ราคาเท่าไร', 'RRS ofrece carrocerías de carga.', 'We offer cargo bodies. El precio es alto.']) {
+    assert.equal(isEnglishCustomerReply(text),false,text);
+  }
+});
