@@ -426,7 +426,8 @@ async function prepareMessage(visitor:Visitor,body:Record<string,unknown>):Promi
     if(!sourceMessageId)throw new ApiError(409,'ไม่พบข้อความต้นทาง');
     const history=await connection.query(`SELECT role,content FROM messages WHERE org_id=$1 AND conversation_id=$2 AND id<>$3 AND source_owner_only=0 AND role IN ('user','assistant','agent') AND (role='user' OR status='complete') ORDER BY ${messageOrder('',true)} LIMIT 30`,[visitor.orgId,c.id,sourceMessageId]);
     const knowledge=await connection.query("SELECT id,title,content,tags,version,source_url FROM knowledge k WHERE org_id=$1 AND status='published' AND processing_status='ready' AND EXISTS (SELECT 1 FROM json_each(k.scope_json) WHERE value IN ('*','web')) AND NOT EXISTS (SELECT 1 FROM sales_knowledge_scope sk WHERE sk.org_id=k.org_id AND sk.source_id=k.id AND sk.version=k.version AND sk.applicability<>'{}') AND (expires_at IS NULL OR expires_at>(strftime('%Y-%m-%dT%H:%M:%f','now')||'000Z'))",[visitor.orgId]);
-    const selected=selectKnowledge(text,lifecycle?.sources??rows(knowledge.rows) as BotInput['knowledge']);
+    const priorQuestion=history.rows.find(row=>row.role==='user')?.content||'';
+    const selected=selectKnowledge(text,lifecycle?.sources??rows(knowledge.rows) as BotInput['knowledge'],priorQuestion);
     const messages=history.rows.reverse().map(row=>({role:row.role,content:row.content}));
     messages.push({role:'user',content:text});
     return {conversationId:c.id,orgId:visitor.orgId,clientId,version,policy:providerName()==='sale_gateway'?lifecycle?.fingerprint:undefined,input:{turn:{orgId:visitor.orgId,conversationId:c.id,requestId:sourceMessageId,purpose:'customer'},history:messages.slice(-30),facts:publicFacts(lead.facts),knowledge:selected,settings},sources:selected.map(source=>({id:source.id,title:source.title,version:source.version,content:source.content})),inbound};
